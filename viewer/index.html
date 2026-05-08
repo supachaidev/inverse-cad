@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>RoomPlan JSON Viewer</title>
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; background: #1a1a1a; color: #ddd; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; overflow: hidden; }
+    #controls { position: fixed; top: 0; left: 0; right: 0; padding: 8px 12px; background: rgba(0,0,0,0.65); display: flex; gap: 14px; align-items: center; z-index: 10; backdrop-filter: blur(6px); }
+    #controls label { cursor: pointer; padding: 6px 10px; background: #2a2a2a; border-radius: 4px; font-size: 13px; }
+    #controls label:hover { background: #3a3a3a; }
+    #controls input[type=file] { display: none; }
+    #stats { font-size: 12px; opacity: 0.85; }
+    #legend { position: fixed; bottom: 10px; left: 10px; font-size: 11px; opacity: 0.7; background: rgba(0,0,0,0.6); padding: 6px 10px; border-radius: 4px; }
+    #legend span { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: middle; border-radius: 2px; }
+    canvas { display: block; }
+    #drophint { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(30,80,160,0.3); border: 4px dashed #5af; z-index: 5; pointer-events: none; font-size: 22px; }
+    .dragging #drophint { display: flex; }
+  </style>
+</head>
+<body>
+<div id="controls">
+  <label for="file">Open .roomplan.json</label>
+  <input type="file" id="file" accept=".json,application/json">
+  <span id="stats">Open or drop a .roomplan.json file…</span>
+</div>
+<div id="legend">
+  <span style="background:#eaeaea"></span>wall &nbsp;
+  <span style="background:#cd853f"></span>door &nbsp;
+  <span style="background:#87ceeb"></span>window &nbsp;
+  <span style="background:#ff6b6b"></span>opening &nbsp;
+  <span style="background:#6c8e80"></span>furniture
+</div>
+<div id="drophint">Drop .roomplan.json here</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// --- Scene ---
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1a1a1a);
+
+const camera = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, 0.05, 500);
+camera.position.set(8, 8, 8);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0, 0);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x404040, 1.0));
+const dl = new THREE.DirectionalLight(0xffffff, 0.6);
+dl.position.set(8, 20, 8);
+scene.add(dl);
+
+const grid = new THREE.GridHelper(40, 40, 0x444444, 0x262626);
+grid.position.y = 0;
+scene.add(grid);
+
+const axes = new THREE.AxesHelper(2);
+scene.add(axes);
+
+let plan = new THREE.Group();
+scene.add(plan);
+
+// --- Materials ---
+const M = {
+  wall:    new THREE.MeshStandardMaterial({ color: 0xeaeaea, transparent: true, opacity: 0.85, roughness: 0.9, metalness: 0.0 }),
+  door:    new THREE.MeshStandardMaterial({ color: 0xcd853f, roughness: 0.7 }),
+  window:  new THREE.MeshStandardMaterial({ color: 0x87ceeb, transparent: true, opacity: 0.45, roughness: 0.2, metalness: 0.1 }),
+  opening: new THREE.MeshStandardMaterial({ color: 0xff6b6b, transparent: true, opacity: 0.35 }),
+};
+
+const OBJECT_COLORS = {
+  sofa: 0x6c8e80, bed: 0x9c89b8, chair: 0xf0a07c, table: 0xc8a27c,
+  storage: 0x8a8a8a, refrigerator: 0xd0d0d0,
+  oven: 0x404040, stove: 0x404040,
+  dishwasher: 0xc0c0c0, washer: 0xc0c0c0,
+  fireplace: 0xff7f50, sink: 0xb0c4de, bathtub: 0xb0c4de,
+  toilet: 0xffffff, stairs: 0xa0a0a0, television: 0x202020,
+};
+
+// --- Helpers ---
+function matrixFromTransform(t) {
+  // RoomPlan transform: [[col0_xyzw],[col1_xyzw],[col2_xyzw],[col3_xyzw]]
+  // (also accept a flat 16-element array)
+  const flat = Array.isArray(t[0]) ? t.flat() : t;
+  return new THREE.Matrix4().fromArray(flat);
+}
+
+function addEntity(parent, ent, material) {
+  const [w, h, d] = ent.dimensions;
+  const geo = new THREE.BoxGeometry(Math.max(w, 0.001), Math.max(h, 0.001), Math.max(d, 0.001));
+  const mesh = new THREE.Mesh(geo, material);
+  mesh.applyMatrix4(matrixFromTransform(ent.transform));
+  mesh.userData = ent;
+  parent.add(mesh);
+
+  // Edge outline for legibility
+  const edges = new THREE.LineSegments(
+    new THREE.EdgesGeometry(geo),
+    new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.25 })
+  );
+  edges.applyMatrix4(matrixFromTransform(ent.transform));
+  parent.add(edges);
+}
+
+function categoryString(cat) {
+  if (typeof cat === 'string') return cat;
+  if (cat && typeof cat === 'object') return cat.type || 'object';
+  return 'object';
+}
+
+function loadRoomPlan(rp) {
+  scene.remove(plan);
+  plan = new THREE.Group();
+  scene.add(plan);
+
+  for (const w of (rp.walls   || [])) addEntity(plan, w, M.wall);
+  for (const d of (rp.doors   || [])) addEntity(plan, d, M.door);
+  for (const w of (rp.windows || [])) addEntity(plan, w, M.window);
+  for (const o of (rp.openings|| [])) addEntity(plan, o, M.opening);
+  for (const o of (rp.objects || [])) {
+    const cat = categoryString(o.category);
+    const color = OBJECT_COLORS[cat] ?? 0xff00ff;
+    const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.85 });
+    addEntity(plan, o, mat);
+  }
+
+  // Frame the camera on the plan
+  const box = new THREE.Box3().setFromObject(plan);
+  if (!box.isEmpty()) {
+    const center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
+    const maxDim = Math.max(size.x, size.y, size.z, 1);
+    controls.target.copy(center);
+    camera.position.set(center.x + maxDim*1.2, center.y + maxDim*1.0, center.z + maxDim*1.2);
+    controls.update();
+  }
+
+  document.getElementById('stats').textContent =
+    `walls=${rp.walls?.length||0} doors=${rp.doors?.length||0} windows=${rp.windows?.length||0} ` +
+    `openings=${rp.openings?.length||0} objects=${rp.objects?.length||0}` +
+    (rp._meta?.scale_note ? `  ·  ${rp._meta.scale_note}` : '');
+}
+
+async function loadFromFile(f) {
+  if (!f) return;
+  try {
+    const text = await f.text();
+    loadRoomPlan(JSON.parse(text));
+  } catch (e) {
+    alert('Failed to load: ' + e.message);
+  }
+}
+
+document.getElementById('file').addEventListener('change', (e) => loadFromFile(e.target.files[0]));
+
+window.addEventListener('dragenter', () => document.body.classList.add('dragging'));
+window.addEventListener('dragleave', (e) => { if (e.target === document || e.target === document.body) document.body.classList.remove('dragging'); });
+window.addEventListener('dragover', (e) => { e.preventDefault(); document.body.classList.add('dragging'); });
+window.addEventListener('drop', (e) => {
+  e.preventDefault();
+  document.body.classList.remove('dragging');
+  loadFromFile(e.dataTransfer.files[0]);
+});
+
+window.addEventListener('resize', () => {
+  camera.aspect = innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+(function tick() {
+  requestAnimationFrame(tick);
+  controls.update();
+  renderer.render(scene, camera);
+})();
+</script>
+</body>
+</html>
