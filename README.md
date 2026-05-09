@@ -30,8 +30,9 @@ python parse_floorplan.py path/to/plan.png out/plan
 #          out/plan.roomplan.json (RoomPlan-shaped output)
 ```
 
-Open `viewer/index.html` in any browser. Drag the `.roomplan.json` onto the
-window or click "Open .roomplan.json". Use mouse to orbit/zoom/pan.
+Open `viewer/index.html` in any browser. Drop the `.roomplan.json` onto the
+window or click the dropzone to pick a file. Drag to orbit, right-drag to pan,
+scroll to zoom.
 
 ## Output schema
 
@@ -59,7 +60,7 @@ Default is `claude-sonnet-4-6` (fast, cheap enough). For better quality at
 higher cost:
 
 ```bash
-python parse_floorplan.py plan.png out/plan --model claude-opus-4-6
+python parse_floorplan.py plan.png out/plan --model claude-opus-4-7
 ```
 
 ## Evaluation against CubiCasa5K
