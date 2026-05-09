@@ -2,35 +2,348 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>RoomPlan JSON Viewer</title>
+  <title>Floor Plan 3D Engine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
-    html, body { margin: 0; padding: 0; height: 100%; background: #1a1a1a; color: #ddd; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; overflow: hidden; }
-    #controls { position: fixed; top: 0; left: 0; right: 0; padding: 8px 12px; background: rgba(0,0,0,0.65); display: flex; gap: 14px; align-items: center; z-index: 10; backdrop-filter: blur(6px); }
-    #controls label { cursor: pointer; padding: 6px 10px; background: #2a2a2a; border-radius: 4px; font-size: 13px; }
-    #controls label:hover { background: #3a3a3a; }
-    #controls input[type=file] { display: none; }
-    #stats { font-size: 12px; opacity: 0.85; }
-    #legend { position: fixed; bottom: 10px; left: 10px; font-size: 11px; opacity: 0.7; background: rgba(0,0,0,0.6); padding: 6px 10px; border-radius: 4px; }
-    #legend span { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: middle; border-radius: 2px; }
-    canvas { display: block; }
-    #drophint { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(30,80,160,0.3); border: 4px dashed #5af; z-index: 5; pointer-events: none; font-size: 22px; }
-    .dragging #drophint { display: flex; }
+    :root {
+      --bg:        #000000;
+      --surface-1: #1c1c1e;
+      --surface-2: #2c2c2e;
+      --border:    #38383a;
+      --text-1:    #f5f5f7;
+      --text-2:    #98989d;
+      --text-3:    #6e6e73;
+      --accent:    #0a84ff;
+      --accent-hi: #409cff;
+      --green:     #30d158;
+      --orange:    #ff9f0a;
+      --red:       #ff453a;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      background: var(--bg);
+      color: var(--text-1);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      font-size: 13px;
+      letter-spacing: -0.01em;
+      overflow: hidden;
+    }
+
+    /* ===== Layout: two-pane ===== */
+    #app {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* ===== Left: Upload Zone ===== */
+    #upload-zone {
+      background: var(--surface-1);
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      padding: 20px;
+      gap: 18px;
+      overflow-y: auto;
+    }
+
+    #upload-zone header h1 {
+      margin: 0 0 4px 0;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    #upload-zone header p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-2);
+      line-height: 1.45;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-3);
+      margin-bottom: 8px;
+    }
+
+    /* Drop zone card */
+    .dropzone {
+      display: block;
+      width: 100%;
+      background: var(--surface-2);
+      border: 1.5px dashed var(--border);
+      border-radius: 10px;
+      padding: 24px 18px;
+      text-align: center;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+    }
+    .dropzone:hover {
+      border-color: var(--text-3);
+      background: #313135;
+    }
+    .dropzone.is-dragging {
+      border-color: var(--accent);
+      background: rgba(10,132,255,0.08);
+    }
+    .dropzone .icon {
+      width: 32px; height: 32px;
+      margin: 0 auto 10px;
+      display: block;
+      opacity: 0.7;
+    }
+    .dropzone .title {
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+    .dropzone .hint {
+      font-size: 11px;
+      color: var(--text-2);
+    }
+    .dropzone input[type=file] { display: none; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      letter-spacing: -0.01em;
+      border: none;
+      cursor: pointer;
+      transition: background 0.12s ease;
+      text-decoration: none;
+      color: var(--text-1);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+    .btn-primary:hover { background: var(--accent-hi); }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text-1);
+    }
+    .btn-secondary:hover { background: #3a3a3c; }
+    .btn-row { display: flex; gap: 8px; }
+
+    /* Stats card */
+    .stats-card {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 12px;
+    }
+    .stats-card .empty {
+      color: var(--text-3);
+      font-style: italic;
+      text-align: center;
+      padding: 6px 0;
+    }
+    .stats-row {
+      display: flex; justify-content: space-between;
+      padding: 4px 0;
+      color: var(--text-2);
+    }
+    .stats-row b {
+      color: var(--text-1);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+    .stats-row + .stats-row {
+      border-top: 0.5px solid var(--border);
+    }
+    .scale-note {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 0.5px solid var(--border);
+      color: var(--text-3);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    /* Legend */
+    .legend-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+      font-size: 12px;
+      color: var(--text-2);
+    }
+    .legend-grid .swatch {
+      display: inline-block;
+      width: 10px; height: 10px;
+      border-radius: 2px;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    /* CLI hint */
+    .cli-hint {
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 11px;
+      color: var(--text-2);
+      line-height: 1.55;
+    }
+    .cli-hint code {
+      display: block;
+      margin-top: 6px;
+      padding: 6px 8px;
+      background: #000;
+      border-radius: 5px;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--text-1);
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    footer {
+      margin-top: auto;
+      padding-top: 14px;
+      font-size: 10px;
+      color: var(--text-3);
+      letter-spacing: 0.02em;
+    }
+
+    /* ===== Right: Viewport ===== */
+    #viewport {
+      position: relative;
+      background: #0d0d0e;
+    }
+    #viewport canvas { display: block; }
+    #drophint {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center; justify-content: center;
+      flex-direction: column;
+      background: rgba(10,132,255,0.12);
+      border: 2px dashed var(--accent);
+      pointer-events: none;
+      z-index: 5;
+      color: var(--text-1);
+    }
+    #drophint .big { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+    #drophint .small { font-size: 12px; color: var(--text-2); }
+    .is-dragging-app #drophint { display: flex; }
+
+    /* Camera-controls hint */
+    .controls-hint {
+      position: absolute;
+      bottom: 14px; right: 14px;
+      background: rgba(28,28,30,0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 0.5px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 11px;
+      color: var(--text-2);
+      line-height: 1.6;
+      z-index: 4;
+    }
+    .controls-hint b { color: var(--text-1); font-weight: 500; }
+
+    /* Empty viewport state */
+    #empty-state {
+      position: absolute;
+      inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      color: var(--text-3);
+      pointer-events: none;
+      gap: 8px;
+    }
+    #empty-state .icon { width: 48px; height: 48px; opacity: 0.4; }
+    #empty-state .title { font-size: 14px; color: var(--text-2); }
+    #empty-state .hint { font-size: 11px; }
+    .has-plan #empty-state { display: none; }
   </style>
 </head>
 <body>
-<div id="controls">
-  <label for="file">Open .roomplan.json</label>
-  <input type="file" id="file" accept=".json,application/json">
-  <span id="stats">Open or drop a .roomplan.json file…</span>
+<div id="app">
+  <!-- ==================== Upload Zone ==================== -->
+  <aside id="upload-zone">
+    <header>
+      <h1>Floor Plan 3D Engine</h1>
+      <p>Inverse-CAD viewer for RoomPlan-shaped JSON.</p>
+    </header>
+
+    <section>
+      <div class="section-label">Upload</div>
+      <label class="dropzone" id="dropzone" for="file">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 16V4m0 0l-4 4m4-4l4 4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="title">Drop a <code style="font-size:11px;background:#000;padding:1px 5px;border-radius:3px">.roomplan.json</code> here</div>
+        <div class="hint">or click to choose a file</div>
+        <input type="file" id="file" accept=".json,application/json">
+      </label>
+    </section>
+
+    <section>
+      <div class="section-label">Plan</div>
+      <div class="stats-card" id="stats-card">
+        <div class="empty">No plan loaded</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">Legend</div>
+      <div class="legend-grid">
+        <div><span class="swatch" style="background:#eaeaea"></span>Wall</div>
+        <div><span class="swatch" style="background:#cd853f"></span>Door</div>
+        <div><span class="swatch" style="background:#87ceeb"></span>Window</div>
+        <div><span class="swatch" style="background:#ff6b6b"></span>Opening</div>
+        <div><span class="swatch" style="background:#6c8e80"></span>Furniture</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">From an image?</div>
+      <div class="cli-hint">
+        Run the parser locally to convert a raster floor plan to JSON, then drop the result here.
+        <code>python parse_floorplan.py plan.png out/plan</code>
+      </div>
+    </section>
+
+    <footer>ทีม All in · Inverse-CAD prototype</footer>
+  </aside>
+
+  <!-- ==================== Viewport ==================== -->
+  <main id="viewport">
+    <div id="empty-state">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M3 12l9-9 9 9M5 10v10h14V10" stroke-linejoin="round"/>
+      </svg>
+      <div class="title">No plan loaded</div>
+      <div class="hint">Drop a <code style="font-size:10px;background:#000;padding:1px 4px;border-radius:3px">.roomplan.json</code> file or use the picker</div>
+    </div>
+
+    <div id="drophint">
+      <div class="big">Drop to load</div>
+      <div class="small">.roomplan.json</div>
+    </div>
+
+    <div class="controls-hint">
+      <b>Drag</b> rotate · <b>Right-drag</b> pan · <b>Scroll</b> zoom
+    </div>
+  </main>
 </div>
-<div id="legend">
-  <span style="background:#eaeaea"></span>wall &nbsp;
-  <span style="background:#cd853f"></span>door &nbsp;
-  <span style="background:#87ceeb"></span>window &nbsp;
-  <span style="background:#ff6b6b"></span>opening &nbsp;
-  <span style="background:#6c8e80"></span>furniture
-</div>
-<div id="drophint">Drop .roomplan.json here</div>
 
 <script type="importmap">
 {
@@ -44,16 +357,18 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
+const viewport = document.getElementById('viewport');
+const app = document.getElementById('app');
+
 // --- Scene ---
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x1a1a1a);
+scene.background = new THREE.Color(0x0d0d0e);
 
-const camera = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, 0.05, 500);
+const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 500);
 camera.position.set(8, 8, 8);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setSize(innerWidth, innerHeight);
-document.body.appendChild(renderer.domElement);
+viewport.appendChild(renderer.domElement);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.set(0, 0, 0);
@@ -64,18 +379,15 @@ dl.position.set(8, 20, 8);
 scene.add(dl);
 
 const grid = new THREE.GridHelper(40, 40, 0x444444, 0x262626);
-grid.position.y = 0;
 scene.add(grid);
-
-const axes = new THREE.AxesHelper(2);
-scene.add(axes);
+scene.add(new THREE.AxesHelper(2));
 
 let plan = new THREE.Group();
 scene.add(plan);
 
 // --- Materials ---
 const M = {
-  wall:    new THREE.MeshStandardMaterial({ color: 0xeaeaea, transparent: true, opacity: 0.85, roughness: 0.9, metalness: 0.0 }),
+  wall:    new THREE.MeshStandardMaterial({ color: 0xeaeaea, transparent: true, opacity: 0.85, roughness: 0.9 }),
   door:    new THREE.MeshStandardMaterial({ color: 0xcd853f, roughness: 0.7 }),
   window:  new THREE.MeshStandardMaterial({ color: 0x87ceeb, transparent: true, opacity: 0.45, roughness: 0.2, metalness: 0.1 }),
   opening: new THREE.MeshStandardMaterial({ color: 0xff6b6b, transparent: true, opacity: 0.35 }),
@@ -92,8 +404,6 @@ const OBJECT_COLORS = {
 
 // --- Helpers ---
 function matrixFromTransform(t) {
-  // RoomPlan transform: [[col0_xyzw],[col1_xyzw],[col2_xyzw],[col3_xyzw]]
-  // (also accept a flat 16-element array)
   const flat = Array.isArray(t[0]) ? t.flat() : t;
   return new THREE.Matrix4().fromArray(flat);
 }
@@ -102,16 +412,15 @@ function addEntity(parent, ent, material) {
   const [w, h, d] = ent.dimensions;
   const geo = new THREE.BoxGeometry(Math.max(w, 0.001), Math.max(h, 0.001), Math.max(d, 0.001));
   const mesh = new THREE.Mesh(geo, material);
-  mesh.applyMatrix4(matrixFromTransform(ent.transform));
-  mesh.userData = ent;
+  const m = matrixFromTransform(ent.transform);
+  mesh.applyMatrix4(m);
   parent.add(mesh);
 
-  // Edge outline for legibility
   const edges = new THREE.LineSegments(
     new THREE.EdgesGeometry(geo),
     new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.25 })
   );
-  edges.applyMatrix4(matrixFromTransform(ent.transform));
+  edges.applyMatrix4(m);
   parent.add(edges);
 }
 
@@ -119,6 +428,25 @@ function categoryString(cat) {
   if (typeof cat === 'string') return cat;
   if (cat && typeof cat === 'object') return cat.type || 'object';
   return 'object';
+}
+
+function renderStats(rp) {
+  const card = document.getElementById('stats-card');
+  const counts = [
+    ['Walls',    rp.walls?.length || 0],
+    ['Doors',    rp.doors?.length || 0],
+    ['Windows',  rp.windows?.length || 0],
+    ['Openings', rp.openings?.length || 0],
+    ['Objects',  rp.objects?.length || 0],
+    ['Rooms',    rp._meta?.rooms?.length || 0],
+  ];
+  const rows = counts.map(([k, v]) =>
+    `<div class="stats-row"><span>${k}</span><b>${v}</b></div>`
+  ).join('');
+  const scale = rp._meta?.scale_note
+    ? `<div class="scale-note">${rp._meta.scale_note}</div>`
+    : '';
+  card.innerHTML = rows + scale;
 }
 
 function loadRoomPlan(rp) {
@@ -137,7 +465,6 @@ function loadRoomPlan(rp) {
     addEntity(plan, o, mat);
   }
 
-  // Frame the camera on the plan
   const box = new THREE.Box3().setFromObject(plan);
   if (!box.isEmpty()) {
     const center = box.getCenter(new THREE.Vector3());
@@ -148,10 +475,8 @@ function loadRoomPlan(rp) {
     controls.update();
   }
 
-  document.getElementById('stats').textContent =
-    `walls=${rp.walls?.length||0} doors=${rp.doors?.length||0} windows=${rp.windows?.length||0} ` +
-    `openings=${rp.openings?.length||0} objects=${rp.objects?.length||0}` +
-    (rp._meta?.scale_note ? `  ·  ${rp._meta.scale_note}` : '');
+  app.classList.add('has-plan');
+  renderStats(rp);
 }
 
 async function loadFromFile(f) {
@@ -164,22 +489,38 @@ async function loadFromFile(f) {
   }
 }
 
-document.getElementById('file').addEventListener('change', (e) => loadFromFile(e.target.files[0]));
+document.getElementById('file').addEventListener('change',
+  (e) => loadFromFile(e.target.files[0]));
 
-window.addEventListener('dragenter', () => document.body.classList.add('dragging'));
-window.addEventListener('dragleave', (e) => { if (e.target === document || e.target === document.body) document.body.classList.remove('dragging'); });
-window.addEventListener('dragover', (e) => { e.preventDefault(); document.body.classList.add('dragging'); });
+// Drag-and-drop on the entire app
+window.addEventListener('dragenter', (e) => {
+  e.preventDefault();
+  app.classList.add('is-dragging-app');
+  document.getElementById('dropzone').classList.add('is-dragging');
+});
+window.addEventListener('dragleave', (e) => {
+  if (e.relatedTarget === null) {
+    app.classList.remove('is-dragging-app');
+    document.getElementById('dropzone').classList.remove('is-dragging');
+  }
+});
+window.addEventListener('dragover', (e) => e.preventDefault());
 window.addEventListener('drop', (e) => {
   e.preventDefault();
-  document.body.classList.remove('dragging');
+  app.classList.remove('is-dragging-app');
+  document.getElementById('dropzone').classList.remove('is-dragging');
   loadFromFile(e.dataTransfer.files[0]);
 });
 
-window.addEventListener('resize', () => {
-  camera.aspect = innerWidth/innerHeight;
+// Resize: viewport sizes the canvas via its bounding rect
+function resize() {
+  const r = viewport.getBoundingClientRect();
+  camera.aspect = r.width / r.height;
   camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth, innerHeight);
-});
+  renderer.setSize(r.width, r.height, false);
+}
+window.addEventListener('resize', resize);
+resize();
 
 (function tick() {
   requestAnimationFrame(tick);
