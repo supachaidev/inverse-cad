@@ -346,7 +346,14 @@ def call_claude(image_path, model="claude-sonnet-4-6"):
     )
     for block in msg.content:
         if block.type == "tool_use" and block.name == "emit_floor_plan":
-            return block.input
+            payload = block.input
+            # Some models (observed: Opus 4.7) wrap the tool input in an extra
+            # single-key envelope despite the schema being flat. Unwrap it.
+            if isinstance(payload, dict) and len(payload) == 1:
+                inner = next(iter(payload.values()))
+                if isinstance(inner, dict) and "walls" in inner:
+                    return inner
+            return payload
     raise RuntimeError(f"Claude did not return emit_floor_plan tool call. stop_reason={msg.stop_reason}")
 
 # ----------------------------------------------------------------------------

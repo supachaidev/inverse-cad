@@ -19,6 +19,9 @@ Thumbs.db
 # Reference fixtures live in tests/fixtures/ and are committed.
 out/
 
+# Datasets (CubiCasa5K etc.) — large, download-on-demand, never committed.
+data/
+
 # Secrets — never commit API keys
 *.key
 .envrc
