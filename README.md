@@ -1,6 +1,6 @@
 # Inverse-CAD: Raster Floor Plan → RoomPlan JSON
 
-Two pieces:
+Three pieces:
 
 1. `parse_floorplan.py` — calls Claude vision with a constrained tool schema,
    then converts the response into a CapturedRoom-shaped JSON envelope
@@ -8,6 +8,8 @@ Two pieces:
    identifiers, parent IDs, confidence).
 2. `viewer/index.html` — Three.js viewer that reads the JSON and renders
    walls, doors, windows, openings, and furniture as oriented boxes.
+3. `server.py` — local web app that serves the viewer and runs the parser on
+   floor plan images uploaded from the browser.
 
 This is the cheapest end-to-end stub: the LLM does all the perception, the
 Python code does the geometry math, the viewer does the rendering. Quality
@@ -16,13 +18,52 @@ the full pipe runs and produces a valid CapturedRoom envelope.
 
 ## Setup
 
+Once, after cloning:
+
 ```bash
-python -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-export ANTHROPIC_API_KEY=sk-ant-...
 ```
 
-## Run
+In every new terminal, before running anything below:
+
+```bash
+source .venv/bin/activate          # prompt shows (.venv) when active
+export ANTHROPIC_API_KEY=sk-ant-...   # skip if your shell profile already sets it
+```
+
+The dependencies live in `.venv`, not in your system Python. If a script exits
+with `Install dependencies first: pip install -r requirements.txt` and you have
+already installed them, the venv is not active in that terminal: run
+`source .venv/bin/activate` and try again. To skip activation, call the venv's
+interpreter directly, e.g. `.venv/bin/python server.py`.
+
+## Run the web app
+
+With the venv active:
+
+```bash
+python server.py            # then open http://127.0.0.1:8000
+# options: --port 8000  --host 127.0.0.1  --model claude-sonnet-4-6
+```
+
+Stop the server with Ctrl+C.
+
+Drop a floor plan image onto the window, click the dropzone to pick one, or
+paste one from the clipboard. The server sends it to Claude (one API call per
+upload, usually well under a minute) and the 3D model appears when it returns. Use
+**Download RoomPlan JSON** to keep the result. Drag to orbit, right-drag to
+pan, scroll to zoom.
+
+- Accepts PNG, JPEG, WebP and GIF. Images over 3.5 MB or 2576 px on the long
+  edge, and other formats the browser can decode, are converted to JPEG in the
+  browser before upload.
+- The API key stays on the server; the browser only talks to `POST /api/parse`.
+- The server binds to localhost only by default. It has no authentication, so
+  don't expose it with `--host 0.0.0.0` on a network you don't trust.
+
+## Run from the command line
 
 ```bash
 python parse_floorplan.py path/to/plan.png out/plan
@@ -30,9 +71,8 @@ python parse_floorplan.py path/to/plan.png out/plan
 #          out/plan.roomplan.json (RoomPlan-shaped output)
 ```
 
-Open `viewer/index.html` in any browser. Drop the `.roomplan.json` onto the
-window or click the dropzone to pick a file. Drag to orbit, right-drag to pan,
-scroll to zoom.
+Drop the `.roomplan.json` onto the web app to view it. For JSON files the
+viewer also works without the server: open `viewer/index.html` directly.
 
 ## Output schema
 
@@ -61,6 +101,7 @@ higher cost:
 
 ```bash
 python parse_floorplan.py plan.png out/plan --model claude-opus-4-7
+python server.py --model claude-opus-4-7
 ```
 
 ## Evaluation against CubiCasa5K

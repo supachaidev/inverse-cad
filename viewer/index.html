@@ -21,6 +21,14 @@
     }
 
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    /* Copy that depends on whether server.py is serving this page */
+    .backend-only { display: none; }
+    .has-backend .backend-only { display: revert; }
+    .has-backend .static-only { display: none; }
+    #server-hint { display: none; }
+    .no-backend #server-hint { display: block; }
 
     html, body {
       margin: 0; padding: 0; height: 100%;
@@ -108,6 +116,59 @@
       color: var(--text-2);
     }
     .dropzone input[type=file] { display: none; }
+    .dropzone code, #empty-state code {
+      font-size: 11px;
+      background: #000;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    /* Parse status (busy / error) */
+    .status {
+      display: flex; align-items: center; gap: 10px;
+      margin-top: 10px;
+      padding: 8px 8px 8px 12px;
+      min-height: 44px;
+      background: var(--surface-2);
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-2);
+      font-variant-numeric: tabular-nums;
+    }
+    .status .msg { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .status.is-error {
+      padding-right: 12px;
+      background: rgba(255,69,58,0.12);
+      color: #ff8a82;
+    }
+    .status.is-error .spinner,
+    .status.is-error .btn { display: none; }
+    .spinner {
+      flex: none;
+      width: 14px; height: 14px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .spinner { animation: none; }
+    }
+
+    /* Uploaded image preview */
+    .source-card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .source-card img {
+      display: block;
+      width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+    }
 
     /* Buttons */
     .btn {
@@ -135,7 +196,9 @@
       color: var(--text-1);
     }
     .btn-secondary:hover { background: #3a3a3c; }
-    .btn-row { display: flex; gap: 8px; }
+    .btn-small { padding: 5px 10px; font-size: 12px; background: #3a3a3c; }
+    .btn-small:hover { background: #48484a; }
+    .btn-block { width: 100%; margin-top: 8px; }
 
     /* Stats card */
     .stats-card {
@@ -271,6 +334,24 @@
     #empty-state .title { font-size: 14px; color: var(--text-2); }
     #empty-state .hint { font-size: 11px; }
     .has-plan #empty-state { display: none; }
+
+    /* Shown over the viewport while an image is being parsed */
+    #busy-state {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center; justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      background: rgba(13,13,14,0.78);
+      color: var(--text-2);
+      font-size: 14px;
+      pointer-events: none;
+      z-index: 3;
+    }
+    #busy-state .spinner { width: 22px; height: 22px; }
+    .is-busy #busy-state { display: flex; }
+    .is-busy #empty-state { display: none; }
   </style>
 </head>
 <body>
@@ -279,7 +360,8 @@
   <aside id="upload-zone">
     <header>
       <h1>Floor Plan 3D Engine</h1>
-      <p>Inverse-CAD viewer for RoomPlan-shaped JSON.</p>
+      <p class="static-only">Inverse-CAD viewer for RoomPlan-shaped JSON.</p>
+      <p class="backend-only">Turn a 2D floor plan image into a 3D model you can orbit.</p>
     </header>
 
     <section>
@@ -289,10 +371,22 @@
           <path d="M12 16V4m0 0l-4 4m4-4l4 4" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <div class="title">Drop a <code style="font-size:11px;background:#000;padding:1px 5px;border-radius:3px">.roomplan.json</code> here</div>
-        <div class="hint">or click to choose a file</div>
+        <div class="title static-only">Drop a <code>.roomplan.json</code> here</div>
+        <div class="title backend-only">Drop a floor plan image here</div>
+        <div class="hint static-only">or click to choose a file</div>
+        <div class="hint backend-only">PNG, JPEG, WebP or GIF. Click to choose, or paste from the clipboard.</div>
         <input type="file" id="file" accept=".json,application/json">
       </label>
+      <div class="status" id="status" role="status" hidden>
+        <span class="spinner"></span>
+        <span class="msg" id="status-msg"></span>
+        <button type="button" class="btn btn-small" id="cancel">Cancel</button>
+      </div>
+    </section>
+
+    <section id="source-section" hidden>
+      <div class="section-label">Source image</div>
+      <div class="source-card"><img id="source-img" alt="Uploaded floor plan"></div>
     </section>
 
     <section>
@@ -300,6 +394,7 @@
       <div class="stats-card" id="stats-card">
         <div class="empty">No plan loaded</div>
       </div>
+      <a class="btn btn-secondary btn-block" id="download" hidden>Download RoomPlan JSON</a>
     </section>
 
     <section>
@@ -313,11 +408,11 @@
       </div>
     </section>
 
-    <section>
-      <div class="section-label">From an image?</div>
+    <section id="server-hint">
+      <div class="section-label">Have an image instead?</div>
       <div class="cli-hint">
-        Run the parser locally to convert a raster floor plan to JSON, then drop the result here.
-        <code>python parse_floorplan.py plan.png out/plan</code>
+        Uploading images needs the local server. Start it, then open http://127.0.0.1:8000.
+        <code>python server.py</code>
       </div>
     </section>
 
@@ -331,12 +426,19 @@
         <path d="M3 12l9-9 9 9M5 10v10h14V10" stroke-linejoin="round"/>
       </svg>
       <div class="title">No plan loaded</div>
-      <div class="hint">Drop a <code style="font-size:10px;background:#000;padding:1px 4px;border-radius:3px">.roomplan.json</code> file or use the picker</div>
+      <div class="hint static-only">Drop a <code>.roomplan.json</code> file or use the picker</div>
+      <div class="hint backend-only">Drop a floor plan image anywhere, or use the picker</div>
+    </div>
+
+    <div id="busy-state">
+      <span class="spinner"></span>
+      <div>Reading the floor plan…</div>
     </div>
 
     <div id="drophint">
       <div class="big">Drop to load</div>
-      <div class="small">.roomplan.json</div>
+      <div class="small static-only">.roomplan.json</div>
+      <div class="small backend-only">Floor plan image or .roomplan.json</div>
     </div>
 
     <div class="controls-hint">
@@ -443,10 +545,14 @@ function renderStats(rp) {
   const rows = counts.map(([k, v]) =>
     `<div class="stats-row"><span>${k}</span><b>${v}</b></div>`
   ).join('');
-  const scale = rp._meta?.scale_note
-    ? `<div class="scale-note">${rp._meta.scale_note}</div>`
-    : '';
-  card.innerHTML = rows + scale;
+  card.innerHTML = rows;
+  // The scale note is model-written text, so it never goes through innerHTML.
+  if (rp._meta?.scale_note) {
+    const note = document.createElement('div');
+    note.className = 'scale-note';
+    note.textContent = rp._meta.scale_note;
+    card.append(note);
+  }
 }
 
 function loadRoomPlan(rp) {
@@ -479,18 +585,151 @@ function loadRoomPlan(rp) {
   renderStats(rp);
 }
 
-async function loadFromFile(f) {
-  if (!f) return;
+// --- Upload: images go to server.py for parsing, .roomplan.json loads directly ---
+const fileInput   = document.getElementById('file');
+const statusEl    = document.getElementById('status');
+const statusMsg   = document.getElementById('status-msg');
+const sourceImg   = document.getElementById('source-img');
+const downloadBtn = document.getElementById('download');
+
+// The Claude API takes PNG/JPEG/WebP/GIF up to 5 MB and 8000 px per side. Other
+// formats the browser can decode, and anything bigger than the limits below, are
+// re-encoded as a JPEG whose long edge is at most MAX_EDGE.
+const API_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif']);
+const MAX_DIRECT_BYTES = 3.5 * 1024 * 1024;
+const MAX_EDGE = 2576;
+
+let backend = null;   // set once server.py answers the health check
+let job = null;       // AbortController for the load in progress
+
+const backendReady = fetch('api/health')
+  .then((r) => (r.ok ? r.json() : Promise.reject()))
+  .then((h) => {
+    if (!h.ok) throw new Error('not the inverse-cad server');
+    backend = h;
+    fileInput.accept = 'image/*,.json,application/json';
+    app.classList.add('has-backend');
+  })
+  .catch(() => app.classList.add('no-backend'));
+
+function setStatus(kind, text = '') {   // kind: 'busy' | 'error' | null
+  statusEl.hidden = !kind;
+  statusEl.classList.toggle('is-error', kind === 'error');
+  app.classList.toggle('is-busy', kind === 'busy');
+  statusMsg.textContent = text;
+}
+
+function showSource(blob) {
+  if (sourceImg.src) URL.revokeObjectURL(sourceImg.src);
+  if (blob) sourceImg.src = URL.createObjectURL(blob);
+  else sourceImg.removeAttribute('src');
+  document.getElementById('source-section').hidden = !blob;
+}
+
+function setDownload(rp, name) {
+  if (downloadBtn.href) URL.revokeObjectURL(downloadBtn.href);
+  downloadBtn.hidden = !rp;
+  if (!rp) return downloadBtn.removeAttribute('href');
+  downloadBtn.href = URL.createObjectURL(
+    new Blob([JSON.stringify(rp, null, 2)], { type: 'application/json' }));
+  downloadBtn.download = name;
+}
+
+async function prepareImage(file) {
+  let bitmap;
   try {
-    const text = await f.text();
-    loadRoomPlan(JSON.parse(text));
-  } catch (e) {
-    alert('Failed to load: ' + e.message);
+    bitmap = await createImageBitmap(file);
+  } catch {
+    throw new Error(`Can't read ${file.name || 'that file'} as an image. Use PNG, JPEG, WebP or GIF.`);
+  }
+  const scale = Math.min(1, MAX_EDGE / Math.max(bitmap.width, bitmap.height));
+  if (scale === 1 && API_TYPES.has(file.type) && file.size <= MAX_DIRECT_BYTES) {
+    bitmap.close();
+    return file;
+  }
+  const canvas = document.createElement('canvas');
+  canvas.width  = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fff';   // JPEG has no alpha; plans are drawn on white
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  return new Promise((resolve, reject) => canvas.toBlob(
+    (blob) => (blob ? resolve(blob) : reject(new Error("Couldn't convert the image."))),
+    'image/jpeg', 0.92));
+}
+
+async function parseImage(file, signal) {
+  await backendReady;
+  if (!backend) {
+    throw new Error('Uploading images needs the local server. Run "python server.py", then open http://127.0.0.1:8000.');
+  }
+  const image = await prepareImage(file);
+  signal.throwIfAborted();
+  showSource(image);
+
+  const started = Date.now();
+  const tick = () => setStatus('busy',
+    `Reading the floor plan… ${Math.round((Date.now() - started) / 1000)}s`);
+  tick();
+  const timer = setInterval(tick, 1000);
+  try {
+    const res = await fetch('api/parse', {
+      method: 'POST',
+      headers: { 'Content-Type': image.type },
+      body: image,
+      signal,
+    });
+    const body = await res.json().catch(() => null);
+    if (!res.ok) throw new Error(body?.error || `The server returned an error (${res.status}).`);
+    return body;
+  } finally {
+    clearInterval(timer);
   }
 }
 
-document.getElementById('file').addEventListener('change',
-  (e) => loadFromFile(e.target.files[0]));
+async function loadFromFile(f) {
+  if (!f) return;
+  job?.abort();   // a new file replaces whatever is still loading
+  const ctl = job = new AbortController();
+  const isJson = f.type === 'application/json' || /\.json$/i.test(f.name);
+  setStatus(null);
+  try {
+    const rp = isJson ? JSON.parse(await f.text()) : await parseImage(f, ctl.signal);
+    if (ctl.signal.aborted) return;
+    loadRoomPlan(rp);
+    if (isJson) {
+      showSource(null);
+      setDownload(null);
+    } else {
+      setDownload(rp, f.name.replace(/\.[^.]+$/, '') + '.roomplan.json');
+    }
+    setStatus(null);
+  } catch (e) {
+    if (ctl.signal.aborted) return;
+    if (!isJson) showSource(null);
+    setStatus('error', isJson ? `Couldn't load ${f.name}: ${e.message}` : e.message);
+  } finally {
+    if (job === ctl) job = null;
+  }
+}
+
+fileInput.addEventListener('change', (e) => {
+  loadFromFile(e.target.files[0]);
+  e.target.value = '';   // so picking the same file again still fires 'change'
+});
+
+document.getElementById('cancel').addEventListener('click', () => {
+  job?.abort();
+  showSource(null);
+  setStatus(null);
+});
+
+window.addEventListener('paste', (e) => {
+  const f = e.clipboardData?.files?.[0];
+  if (f) { e.preventDefault(); loadFromFile(f); }
+});
 
 // Drag-and-drop on the entire app
 window.addEventListener('dragenter', (e) => {

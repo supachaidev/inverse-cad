@@ -312,6 +312,8 @@ def to_roomplan(simple):
 # Claude vision call
 # ----------------------------------------------------------------------------
 
+DEFAULT_MODEL = "claude-sonnet-4-6"
+
 def _encode_image(path):
     ext = Path(path).suffix.lower().lstrip(".")
     if ext == "jpg":
@@ -322,14 +324,18 @@ def _encode_image(path):
         data = base64.standard_b64encode(f.read()).decode("ascii")
     return f"image/{ext}", data
 
-def call_claude(image_path, model="claude-sonnet-4-6"):
+def call_claude(image_path, model=DEFAULT_MODEL):
+    media_type, b64 = _encode_image(image_path)
+    return call_claude_b64(media_type, b64, model)
+
+def call_claude_b64(media_type, b64, model=DEFAULT_MODEL):
+    """Parse an already-encoded image (used by server.py for browser uploads)."""
     try:
         import anthropic
     except ImportError:
         sys.stderr.write("Install dependencies first: pip install -r requirements.txt\n")
         sys.exit(1)
     client = anthropic.Anthropic()
-    media_type, b64 = _encode_image(image_path)
     msg = client.messages.create(
         model=model,
         max_tokens=8192,
@@ -364,7 +370,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("image", help="Path to floor plan image (PNG/JPEG)")
     ap.add_argument("output", help="Output base path; .simple.json and .roomplan.json are written")
-    ap.add_argument("--model", default="claude-sonnet-4-6", help="Claude model (default: claude-sonnet-4-6)")
+    ap.add_argument("--model", default=DEFAULT_MODEL, help=f"Claude model (default: {DEFAULT_MODEL})")
     args = ap.parse_args()
 
     if not os.environ.get("ANTHROPIC_API_KEY"):
