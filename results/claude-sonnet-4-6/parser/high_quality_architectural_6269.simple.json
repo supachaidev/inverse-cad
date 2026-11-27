@@ -1,0 +1,679 @@
+{
+  "walls": [
+    {
+      "id": "w_outer_top",
+      "start": [
+        0.0,
+        0.0
+      ],
+      "end": [
+        12.0,
+        0.0
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.3,
+      "confidence": "high"
+    },
+    {
+      "id": "w_outer_right",
+      "start": [
+        12.0,
+        0.0
+      ],
+      "end": [
+        12.0,
+        12.0
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.3,
+      "confidence": "high"
+    },
+    {
+      "id": "w_outer_bottom",
+      "start": [
+        12.0,
+        12.0
+      ],
+      "end": [
+        0.0,
+        12.0
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.3,
+      "confidence": "high"
+    },
+    {
+      "id": "w_outer_left",
+      "start": [
+        0.0,
+        12.0
+      ],
+      "end": [
+        0.0,
+        0.0
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.3,
+      "confidence": "high"
+    },
+    {
+      "id": "w_left_zone_top",
+      "start": [
+        0.0,
+        0.0
+      ],
+      "end": [
+        3.0,
+        0.0
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_left_inner_vert",
+      "start": [
+        3.0,
+        0.0
+      ],
+      "end": [
+        3.0,
+        4.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "high"
+    },
+    {
+      "id": "w_sauna_bottom",
+      "start": [
+        0.0,
+        2.2
+      ],
+      "end": [
+        3.0,
+        2.2
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_pesuhuone_right_top",
+      "start": [
+        3.0,
+        2.2
+      ],
+      "end": [
+        3.0,
+        4.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_mid_horiz_upper",
+      "start": [
+        3.0,
+        4.5
+      ],
+      "end": [
+        12.0,
+        4.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "high"
+    },
+    {
+      "id": "w_mid_vert_main",
+      "start": [
+        5.5,
+        0.0
+      ],
+      "end": [
+        5.5,
+        4.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_left_mid_horiz",
+      "start": [
+        0.0,
+        4.5
+      ],
+      "end": [
+        3.0,
+        4.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "high"
+    },
+    {
+      "id": "w_left_zone_vert2",
+      "start": [
+        3.0,
+        4.5
+      ],
+      "end": [
+        3.0,
+        8.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "high"
+    },
+    {
+      "id": "w_wc_top",
+      "start": [
+        0.0,
+        4.5
+      ],
+      "end": [
+        3.0,
+        4.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_wc_bottom",
+      "start": [
+        0.0,
+        6.5
+      ],
+      "end": [
+        3.0,
+        6.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_kaytava_bottom",
+      "start": [
+        0.0,
+        8.5
+      ],
+      "end": [
+        3.0,
+        8.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_left_lower_vert",
+      "start": [
+        3.0,
+        8.5
+      ],
+      "end": [
+        3.0,
+        10.2
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_lower_horiz",
+      "start": [
+        0.0,
+        10.2
+      ],
+      "end": [
+        12.0,
+        10.2
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "high"
+    },
+    {
+      "id": "w_stair_left",
+      "start": [
+        5.0,
+        4.5
+      ],
+      "end": [
+        5.0,
+        8.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_stair_right",
+      "start": [
+        6.5,
+        4.5
+      ],
+      "end": [
+        6.5,
+        8.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_kitchen_left",
+      "start": [
+        8.5,
+        0.0
+      ],
+      "end": [
+        8.5,
+        4.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    }
+  ],
+  "doors": [
+    {
+      "id": "d_sauna",
+      "wall_id": "w_sauna_bottom",
+      "position_along_wall_m": 1.5,
+      "width_m": 0.8,
+      "height_m": 2.1,
+      "is_open": true,
+      "confidence": "medium"
+    },
+    {
+      "id": "d_pesuhuone",
+      "wall_id": "w_left_inner_vert",
+      "position_along_wall_m": 2.9,
+      "width_m": 0.9,
+      "height_m": 2.1,
+      "is_open": true,
+      "confidence": "medium"
+    },
+    {
+      "id": "d_makuuhuone",
+      "wall_id": "w_left_inner_vert",
+      "position_along_wall_m": 0.9,
+      "width_m": 0.9,
+      "height_m": 2.1,
+      "is_open": true,
+      "confidence": "medium"
+    },
+    {
+      "id": "d_wc",
+      "wall_id": "w_wc_bottom",
+      "position_along_wall_m": 1.5,
+      "width_m": 0.8,
+      "height_m": 2.1,
+      "is_open": true,
+      "confidence": "medium"
+    },
+    {
+      "id": "d_kaytava",
+      "wall_id": "w_kaytava_bottom",
+      "position_along_wall_m": 1.5,
+      "width_m": 0.9,
+      "height_m": 2.1,
+      "is_open": true,
+      "confidence": "medium"
+    },
+    {
+      "id": "d_front",
+      "wall_id": "w_outer_bottom",
+      "position_along_wall_m": 5.5,
+      "width_m": 1.2,
+      "height_m": 2.1,
+      "is_open": false,
+      "confidence": "medium"
+    },
+    {
+      "id": "d_parvi",
+      "wall_id": "w_mid_horiz_upper",
+      "position_along_wall_m": 2.0,
+      "width_m": 0.9,
+      "height_m": 2.1,
+      "is_open": true,
+      "confidence": "low"
+    }
+  ],
+  "windows": [
+    {
+      "id": "win_top_left1",
+      "wall_id": "w_outer_top",
+      "position_along_wall_m": 1.5,
+      "width_m": 1.2,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "high"
+    },
+    {
+      "id": "win_top_center",
+      "wall_id": "w_outer_top",
+      "position_along_wall_m": 4.5,
+      "width_m": 1.0,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "high"
+    },
+    {
+      "id": "win_top_right1",
+      "wall_id": "w_outer_top",
+      "position_along_wall_m": 9.5,
+      "width_m": 1.2,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "high"
+    },
+    {
+      "id": "win_right_upper",
+      "wall_id": "w_outer_right",
+      "position_along_wall_m": 1.5,
+      "width_m": 1.0,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "medium"
+    },
+    {
+      "id": "win_right_lower",
+      "wall_id": "w_outer_right",
+      "position_along_wall_m": 8.5,
+      "width_m": 1.2,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "medium"
+    },
+    {
+      "id": "win_left_upper",
+      "wall_id": "w_outer_left",
+      "position_along_wall_m": 1.0,
+      "width_m": 0.8,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "medium"
+    },
+    {
+      "id": "win_left_mid",
+      "wall_id": "w_outer_left",
+      "position_along_wall_m": 5.5,
+      "width_m": 0.6,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "medium"
+    },
+    {
+      "id": "win_bottom_center",
+      "wall_id": "w_outer_bottom",
+      "position_along_wall_m": 9.5,
+      "width_m": 1.5,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "medium"
+    },
+    {
+      "id": "win_bottom_right",
+      "wall_id": "w_lower_horiz",
+      "position_along_wall_m": 9.0,
+      "width_m": 1.2,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "medium"
+    }
+  ],
+  "openings": [
+    {
+      "id": "op_oleskeluh_kitchen",
+      "wall_id": "w_kitchen_left",
+      "position_along_wall_m": 2.5,
+      "width_m": 1.5,
+      "height_m": 2.1,
+      "confidence": "low"
+    },
+    {
+      "id": "op_lower_left",
+      "wall_id": "w_left_lower_vert",
+      "position_along_wall_m": 0.8,
+      "width_m": 0.9,
+      "height_m": 2.1,
+      "confidence": "low"
+    }
+  ],
+  "objects": [
+    {
+      "id": "obj_sauna_lauteet",
+      "category": "stairs",
+      "center": [
+        1.5,
+        1.1
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        2.0,
+        0.3,
+        1.5
+      ],
+      "room_id": "r_sauna",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj_toilet_wc",
+      "category": "toilet",
+      "center": [
+        1.5,
+        5.5
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.4,
+        0.4,
+        0.7
+      ],
+      "room_id": "r_wc",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj_sink_pesu",
+      "category": "sink",
+      "center": [
+        1.2,
+        3.5
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.6,
+        0.3,
+        0.6
+      ],
+      "room_id": "r_pesuhuone",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj_washer_pesu",
+      "category": "washer",
+      "center": [
+        2.0,
+        3.8
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "room_id": "r_pesuhuone",
+      "confidence": "low"
+    },
+    {
+      "id": "obj_bed_makuu",
+      "category": "bed",
+      "center": [
+        4.5,
+        2.0
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        1.6,
+        0.4,
+        2.0
+      ],
+      "room_id": "r_makuuhuone",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj_stairs_main",
+      "category": "stairs",
+      "center": [
+        5.75,
+        6.5
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        1.5,
+        0.3,
+        3.0
+      ],
+      "room_id": "r_oleskeluh",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj_fridge_kitchen",
+      "category": "refrigerator",
+      "center": [
+        9.5,
+        1.5
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "room_id": "r_keittio",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj_stove_kitchen",
+      "category": "stove",
+      "center": [
+        9.8,
+        2.5
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.6,
+        0.4,
+        0.6
+      ],
+      "room_id": "r_keittio",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj_table_kitchen",
+      "category": "table",
+      "center": [
+        10.5,
+        3.5
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        1.2,
+        0.4,
+        0.8
+      ],
+      "room_id": "r_keittio",
+      "confidence": "low"
+    },
+    {
+      "id": "obj_sofa_oleskeluh",
+      "category": "sofa",
+      "center": [
+        9.5,
+        7.5
+      ],
+      "rotation_deg": 90,
+      "dimensions_m": [
+        2.0,
+        0.4,
+        0.9
+      ],
+      "room_id": "r_oleskeluh",
+      "confidence": "low"
+    },
+    {
+      "id": "obj_tv_oleskeluh",
+      "category": "television",
+      "center": [
+        11.5,
+        6.0
+      ],
+      "rotation_deg": 90,
+      "dimensions_m": [
+        1.2,
+        0.3,
+        0.1
+      ],
+      "room_id": "r_oleskeluh",
+      "confidence": "low"
+    },
+    {
+      "id": "obj_storage_kaytava",
+      "category": "storage",
+      "center": [
+        1.5,
+        7.5
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        1.0,
+        0.4,
+        0.5
+      ],
+      "room_id": "r_kaytava",
+      "confidence": "low"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "r_sauna",
+      "label": "sauna"
+    },
+    {
+      "id": "r_pesuhuone",
+      "label": "bathroom"
+    },
+    {
+      "id": "r_makuuhuone",
+      "label": "bedroom"
+    },
+    {
+      "id": "r_keittio",
+      "label": "kitchen"
+    },
+    {
+      "id": "r_wc",
+      "label": "bathroom"
+    },
+    {
+      "id": "r_kaytava",
+      "label": "corridor"
+    },
+    {
+      "id": "r_parvi",
+      "label": "living_room"
+    },
+    {
+      "id": "r_oleskeluh",
+      "label": "living_room"
+    }
+  ],
+  "estimated_scale_note": "No printed dimensions found. Scale estimated by assuming a standard interior door width of 0.9 m. The visible door arcs in the plan suggest approximately 18 px per 0.9 m, giving roughly 50 px/m. The overall building footprint appears to be approximately 12 m \u00d7 12 m based on this scaling assumption."
+}

@@ -1,0 +1,517 @@
+{
+  "estimated_scale_note": "Scale estimated from printed mm dimensions (e.g., 2800 and 3600 room depths, 5075 width), giving roughly 0.009 m per pixel; origin offset about 50 px from the image's top-left. The plan is rotated in the image and is parsed in image orientation. Positions are approximate.",
+  "walls": [
+    {
+      "id": "w_top",
+      "start": [
+        0.1,
+        0.05
+      ],
+      "end": [
+        5.04,
+        0.05
+      ],
+      "thickness_m": 0.3,
+      "confidence": "high"
+    },
+    {
+      "id": "w_left",
+      "start": [
+        0.1,
+        0.05
+      ],
+      "end": [
+        0.1,
+        12.33
+      ],
+      "thickness_m": 0.3,
+      "confidence": "high"
+    },
+    {
+      "id": "w_right_upper",
+      "start": [
+        5.04,
+        0.05
+      ],
+      "end": [
+        5.04,
+        4.68
+      ],
+      "thickness_m": 0.3,
+      "confidence": "high"
+    },
+    {
+      "id": "w_mid_ext",
+      "start": [
+        5.04,
+        4.68
+      ],
+      "end": [
+        7.97,
+        4.68
+      ],
+      "thickness_m": 0.3,
+      "confidence": "high"
+    },
+    {
+      "id": "w_right",
+      "start": [
+        7.97,
+        4.68
+      ],
+      "end": [
+        7.97,
+        12.33
+      ],
+      "thickness_m": 0.2,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_bottom",
+      "start": [
+        0.1,
+        12.33
+      ],
+      "end": [
+        7.97,
+        12.33
+      ],
+      "thickness_m": 0.2,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_bed1_living",
+      "start": [
+        0.1,
+        2.88
+      ],
+      "end": [
+        5.04,
+        2.88
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "w_living_bed2",
+      "start": [
+        0.1,
+        6.3
+      ],
+      "end": [
+        4.19,
+        6.3
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "w_bed2_bed3",
+      "start": [
+        0.1,
+        9.0
+      ],
+      "end": [
+        4.19,
+        9.0
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "w_bed3_bottom",
+      "start": [
+        0.1,
+        11.16
+      ],
+      "end": [
+        4.19,
+        11.16
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "w_bedrooms_hall",
+      "start": [
+        4.19,
+        6.3
+      ],
+      "end": [
+        4.19,
+        12.33
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "w_wc_left",
+      "start": [
+        2.25,
+        11.16
+      ],
+      "end": [
+        2.25,
+        12.33
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "w_kitchen_bath",
+      "start": [
+        4.91,
+        9.45
+      ],
+      "end": [
+        7.74,
+        9.45
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "w_bath_hall",
+      "start": [
+        4.91,
+        9.45
+      ],
+      "end": [
+        4.91,
+        12.33
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "w_bath_sauna",
+      "start": [
+        6.48,
+        9.45
+      ],
+      "end": [
+        6.48,
+        12.33
+      ],
+      "confidence": "low"
+    }
+  ],
+  "doors": [
+    {
+      "id": "d_bed1",
+      "wall_id": "w_bed1_living",
+      "position_along_wall_m": 4.0,
+      "width_m": 0.8,
+      "confidence": "medium"
+    },
+    {
+      "id": "d_bed2",
+      "wall_id": "w_bedrooms_hall",
+      "position_along_wall_m": 2.25,
+      "width_m": 0.8,
+      "confidence": "medium"
+    },
+    {
+      "id": "d_bed3",
+      "wall_id": "w_bedrooms_hall",
+      "position_along_wall_m": 4.41,
+      "width_m": 0.8,
+      "confidence": "medium"
+    },
+    {
+      "id": "d_wc",
+      "wall_id": "w_bedrooms_hall",
+      "position_along_wall_m": 5.22,
+      "width_m": 0.7,
+      "confidence": "low"
+    },
+    {
+      "id": "d_bath",
+      "wall_id": "w_bath_hall",
+      "position_along_wall_m": 1.35,
+      "width_m": 0.8,
+      "confidence": "medium"
+    },
+    {
+      "id": "d_sauna",
+      "wall_id": "w_bath_sauna",
+      "position_along_wall_m": 1.3,
+      "width_m": 0.7,
+      "confidence": "low"
+    },
+    {
+      "id": "d_balcony",
+      "wall_id": "w_right_upper",
+      "position_along_wall_m": 3.73,
+      "width_m": 0.9,
+      "confidence": "medium"
+    },
+    {
+      "id": "d_entry",
+      "wall_id": "w_bottom",
+      "position_along_wall_m": 4.22,
+      "width_m": 1.0,
+      "confidence": "low"
+    }
+  ],
+  "windows": [
+    {
+      "id": "win_top",
+      "wall_id": "w_top",
+      "position_along_wall_m": 3.95,
+      "width_m": 1.25,
+      "confidence": "medium"
+    },
+    {
+      "id": "win_living",
+      "wall_id": "w_left",
+      "position_along_wall_m": 4.18,
+      "width_m": 2.15,
+      "height_m": 1.75,
+      "confidence": "medium"
+    },
+    {
+      "id": "win_bed2",
+      "wall_id": "w_left",
+      "position_along_wall_m": 7.92,
+      "width_m": 1.4,
+      "confidence": "medium"
+    },
+    {
+      "id": "win_bed3",
+      "wall_id": "w_left",
+      "position_along_wall_m": 9.94,
+      "width_m": 1.4,
+      "confidence": "medium"
+    },
+    {
+      "id": "win_living_right",
+      "wall_id": "w_right_upper",
+      "position_along_wall_m": 1.57,
+      "width_m": 1.55,
+      "height_m": 1.58,
+      "confidence": "medium"
+    },
+    {
+      "id": "win_kitchen",
+      "wall_id": "w_mid_ext",
+      "position_along_wall_m": 1.17,
+      "width_m": 1.55,
+      "height_m": 1.58,
+      "confidence": "medium"
+    }
+  ],
+  "openings": [],
+  "objects": [
+    {
+      "id": "o_wc_toilet",
+      "category": "toilet",
+      "center": [
+        2.61,
+        11.52
+      ],
+      "rotation_deg": 90,
+      "dimensions_m": [
+        0.4,
+        0.8,
+        0.65
+      ],
+      "room_id": "r_wc",
+      "confidence": "medium"
+    },
+    {
+      "id": "o_wc_sink",
+      "category": "sink",
+      "center": [
+        3.33,
+        12.0
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.5,
+        0.85,
+        0.4
+      ],
+      "room_id": "r_wc",
+      "confidence": "medium"
+    },
+    {
+      "id": "o_bath_toilet",
+      "category": "toilet",
+      "center": [
+        6.08,
+        11.43
+      ],
+      "rotation_deg": 90,
+      "dimensions_m": [
+        0.4,
+        0.8,
+        0.65
+      ],
+      "room_id": "r_bath",
+      "confidence": "medium"
+    },
+    {
+      "id": "o_bath_sink",
+      "category": "sink",
+      "center": [
+        5.4,
+        11.93
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.5,
+        0.85,
+        0.4
+      ],
+      "room_id": "r_bath",
+      "confidence": "medium"
+    },
+    {
+      "id": "o_bath_washer",
+      "category": "washer",
+      "center": [
+        5.6,
+        9.9
+      ],
+      "rotation_deg": 180,
+      "dimensions_m": [
+        0.6,
+        0.85,
+        0.6
+      ],
+      "room_id": "r_bath",
+      "confidence": "low"
+    },
+    {
+      "id": "o_kitchen_sink",
+      "category": "sink",
+      "center": [
+        6.84,
+        9.14
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.9,
+        0.9,
+        0.6
+      ],
+      "room_id": "r_kitchen",
+      "confidence": "medium"
+    },
+    {
+      "id": "o_stove",
+      "category": "stove",
+      "center": [
+        5.76,
+        8.1
+      ],
+      "rotation_deg": 270,
+      "dimensions_m": [
+        0.6,
+        0.9,
+        0.6
+      ],
+      "room_id": "r_kitchen",
+      "confidence": "medium"
+    },
+    {
+      "id": "o_kitchen_counter",
+      "category": "storage",
+      "center": [
+        5.22,
+        8.2
+      ],
+      "rotation_deg": 270,
+      "dimensions_m": [
+        2.4,
+        0.9,
+        0.6
+      ],
+      "room_id": "r_kitchen",
+      "confidence": "medium"
+    },
+    {
+      "id": "o_kitchen_cabinets",
+      "category": "storage",
+      "center": [
+        7.6,
+        8.0
+      ],
+      "rotation_deg": 90,
+      "dimensions_m": [
+        1.6,
+        2.1,
+        0.6
+      ],
+      "room_id": "r_kitchen",
+      "confidence": "low"
+    },
+    {
+      "id": "o_bed1_closet",
+      "category": "storage",
+      "center": [
+        0.85,
+        2.0
+      ],
+      "rotation_deg": 90,
+      "dimensions_m": [
+        2.0,
+        2.1,
+        0.6
+      ],
+      "room_id": "r_bed1",
+      "confidence": "medium"
+    },
+    {
+      "id": "o_bed2_closet",
+      "category": "storage",
+      "center": [
+        3.6,
+        7.3
+      ],
+      "rotation_deg": 270,
+      "dimensions_m": [
+        1.6,
+        2.1,
+        0.6
+      ],
+      "room_id": "r_bed2",
+      "confidence": "medium"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "r_bed1",
+      "label": "bedroom"
+    },
+    {
+      "id": "r_living",
+      "label": "living_room"
+    },
+    {
+      "id": "r_bed2",
+      "label": "bedroom"
+    },
+    {
+      "id": "r_bed3",
+      "label": "bedroom"
+    },
+    {
+      "id": "r_kitchen",
+      "label": "kitchen"
+    },
+    {
+      "id": "r_bath",
+      "label": "bathroom"
+    },
+    {
+      "id": "r_wc",
+      "label": "toilet"
+    },
+    {
+      "id": "r_sauna",
+      "label": "sauna"
+    },
+    {
+      "id": "r_hall",
+      "label": "entry_hall"
+    },
+    {
+      "id": "r_closet",
+      "label": "closet"
+    }
+  ]
+}

@@ -1,0 +1,517 @@
+{
+  "walls": [
+    {
+      "id": "w_north",
+      "start": [
+        0,
+        0
+      ],
+      "end": [
+        5.0,
+        0
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "high"
+    },
+    {
+      "id": "w_east",
+      "start": [
+        5.0,
+        0
+      ],
+      "end": [
+        5.0,
+        3.8
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "high"
+    },
+    {
+      "id": "w_south_main",
+      "start": [
+        0,
+        3.8
+      ],
+      "end": [
+        5.0,
+        3.8
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "high"
+    },
+    {
+      "id": "w_west",
+      "start": [
+        0,
+        0
+      ],
+      "end": [
+        0,
+        3.8
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "high"
+    },
+    {
+      "id": "w_terrace_south",
+      "start": [
+        0,
+        5.3
+      ],
+      "end": [
+        5.0,
+        5.3
+      ],
+      "height_m": 0.3,
+      "thickness_m": 0.1,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_terrace_west",
+      "start": [
+        0,
+        3.8
+      ],
+      "end": [
+        0,
+        5.3
+      ],
+      "height_m": 0.3,
+      "thickness_m": 0.1,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_terrace_east",
+      "start": [
+        5.0,
+        3.8
+      ],
+      "end": [
+        5.0,
+        5.3
+      ],
+      "height_m": 0.3,
+      "thickness_m": 0.1,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_int_loft_south",
+      "start": [
+        0,
+        1.7
+      ],
+      "end": [
+        2.3,
+        1.7
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_int_loft_east",
+      "start": [
+        2.3,
+        0
+      ],
+      "end": [
+        2.3,
+        1.7
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_int_sauna_north",
+      "start": [
+        1.55,
+        1.7
+      ],
+      "end": [
+        2.3,
+        1.7
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_int_sauna_west",
+      "start": [
+        1.55,
+        1.7
+      ],
+      "end": [
+        1.55,
+        3.8
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_int_sauna_top",
+      "start": [
+        0,
+        1.7
+      ],
+      "end": [
+        1.55,
+        1.7
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_int_kitchen_div",
+      "start": [
+        2.3,
+        1.7
+      ],
+      "end": [
+        2.3,
+        3.8
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    }
+  ],
+  "doors": [
+    {
+      "id": "d_sauna",
+      "wall_id": "w_int_sauna_west",
+      "position_along_wall_m": 1.5,
+      "width_m": 0.8,
+      "height_m": 2.1,
+      "is_open": true,
+      "confidence": "medium"
+    },
+    {
+      "id": "d_main",
+      "wall_id": "w_south_main",
+      "position_along_wall_m": 1.0,
+      "width_m": 0.9,
+      "height_m": 2.1,
+      "is_open": true,
+      "confidence": "medium"
+    },
+    {
+      "id": "d_terrace_east",
+      "wall_id": "w_south_main",
+      "position_along_wall_m": 3.5,
+      "width_m": 0.9,
+      "height_m": 2.1,
+      "is_open": true,
+      "confidence": "medium"
+    }
+  ],
+  "windows": [
+    {
+      "id": "win_north_west",
+      "wall_id": "w_north",
+      "position_along_wall_m": 1.15,
+      "width_m": 1.2,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "medium"
+    },
+    {
+      "id": "win_north_east",
+      "wall_id": "w_north",
+      "position_along_wall_m": 3.7,
+      "width_m": 1.0,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "medium"
+    },
+    {
+      "id": "win_east_upper",
+      "wall_id": "w_east",
+      "position_along_wall_m": 0.6,
+      "width_m": 0.8,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "medium"
+    },
+    {
+      "id": "win_east_lower",
+      "wall_id": "w_east",
+      "position_along_wall_m": 2.8,
+      "width_m": 1.0,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "medium"
+    },
+    {
+      "id": "win_west_upper",
+      "wall_id": "w_west",
+      "position_along_wall_m": 0.7,
+      "width_m": 0.8,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "medium"
+    }
+  ],
+  "openings": [
+    {
+      "id": "op_loft_to_tupa",
+      "wall_id": "w_int_loft_east",
+      "position_along_wall_m": 0.85,
+      "width_m": 0.9,
+      "height_m": 2.1,
+      "confidence": "medium"
+    },
+    {
+      "id": "op_kitchen_tupa",
+      "wall_id": "w_int_kitchen_div",
+      "position_along_wall_m": 1.5,
+      "width_m": 1.2,
+      "height_m": 2.1,
+      "confidence": "low"
+    }
+  ],
+  "objects": [
+    {
+      "id": "obj_stairs",
+      "category": "stairs",
+      "center": [
+        0.7,
+        2.75
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        1.1,
+        0.3,
+        1.8
+      ],
+      "room_id": "r_hallway",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj_sauna_stove",
+      "category": "stove",
+      "center": [
+        1.0,
+        2.3
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.5,
+        0.3,
+        0.5
+      ],
+      "room_id": "r_sauna",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj_sink_sauna",
+      "category": "sink",
+      "center": [
+        1.2,
+        3.5
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.5,
+        0.3,
+        0.4
+      ],
+      "room_id": "r_sauna",
+      "confidence": "low"
+    },
+    {
+      "id": "obj_toilet",
+      "category": "toilet",
+      "center": [
+        4.7,
+        0.4
+      ],
+      "rotation_deg": 90,
+      "dimensions_m": [
+        0.4,
+        0.3,
+        0.65
+      ],
+      "room_id": "r_tupa",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj_sink_bath",
+      "category": "sink",
+      "center": [
+        4.3,
+        0.3
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.5,
+        0.3,
+        0.4
+      ],
+      "room_id": "r_tupa",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj_sofa",
+      "category": "sofa",
+      "center": [
+        3.8,
+        2.8
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        1.6,
+        0.4,
+        0.85
+      ],
+      "room_id": "r_tupa",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj_table",
+      "category": "table",
+      "center": [
+        4.2,
+        1.5
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.9,
+        0.3,
+        1.4
+      ],
+      "room_id": "r_tupa",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj_chair1",
+      "category": "chair",
+      "center": [
+        3.6,
+        1.5
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.45,
+        0.3,
+        0.45
+      ],
+      "room_id": "r_tupa",
+      "confidence": "low"
+    },
+    {
+      "id": "obj_chair2",
+      "category": "chair",
+      "center": [
+        4.8,
+        1.5
+      ],
+      "rotation_deg": 180,
+      "dimensions_m": [
+        0.45,
+        0.3,
+        0.45
+      ],
+      "room_id": "r_tupa",
+      "confidence": "low"
+    },
+    {
+      "id": "obj_refrigerator",
+      "category": "refrigerator",
+      "center": [
+        2.55,
+        0.4
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.6,
+        0.3,
+        0.65
+      ],
+      "room_id": "r_kitchen",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj_oven",
+      "category": "oven",
+      "center": [
+        3.1,
+        0.15
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.6,
+        0.3,
+        0.6
+      ],
+      "room_id": "r_kitchen",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj_sink_kitchen",
+      "category": "sink",
+      "center": [
+        3.7,
+        0.15
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.6,
+        0.3,
+        0.5
+      ],
+      "room_id": "r_kitchen",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj_bed_loft",
+      "category": "bed",
+      "center": [
+        1.1,
+        0.85
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        1.8,
+        0.3,
+        1.4
+      ],
+      "room_id": "r_loft",
+      "confidence": "medium"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "r_loft",
+      "label": "loft"
+    },
+    {
+      "id": "r_sauna",
+      "label": "bathroom"
+    },
+    {
+      "id": "r_hallway",
+      "label": "bedroom"
+    },
+    {
+      "id": "r_tupa",
+      "label": "living_room"
+    },
+    {
+      "id": "r_kitchen",
+      "label": "kitchen"
+    },
+    {
+      "id": "r_terrace",
+      "label": "living_room"
+    }
+  ],
+  "estimated_scale_note": "Plan has a printed dimension of 5000 mm (5.0 m) across the top width and 3800 mm (3.8 m) for the main building height, plus 1500 mm (1.5 m) for the terrace. All coordinates derived from these printed dimensions."
+}

@@ -1,0 +1,705 @@
+{
+  "walls": [
+    {
+      "id": "w_outer_top",
+      "start": [
+        0,
+        0
+      ],
+      "end": [
+        13.5,
+        0
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.25,
+      "confidence": "high"
+    },
+    {
+      "id": "w_outer_right",
+      "start": [
+        13.5,
+        0
+      ],
+      "end": [
+        13.5,
+        8.4
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.25,
+      "confidence": "high"
+    },
+    {
+      "id": "w_outer_bottom",
+      "start": [
+        0,
+        8.4
+      ],
+      "end": [
+        13.5,
+        8.4
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.25,
+      "confidence": "high"
+    },
+    {
+      "id": "w_outer_left",
+      "start": [
+        0,
+        0
+      ],
+      "end": [
+        0,
+        8.4
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.25,
+      "confidence": "high"
+    },
+    {
+      "id": "w_makuu1_right",
+      "start": [
+        3.2,
+        0
+      ],
+      "end": [
+        3.2,
+        3.6
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "high"
+    },
+    {
+      "id": "w_makuu1_bottom",
+      "start": [
+        0,
+        3.6
+      ],
+      "end": [
+        3.2,
+        3.6
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "high"
+    },
+    {
+      "id": "w_hall_top",
+      "start": [
+        3.2,
+        3.6
+      ],
+      "end": [
+        3.2,
+        0
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_makuu2_top",
+      "start": [
+        0,
+        3.6
+      ],
+      "end": [
+        3.2,
+        3.6
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "high"
+    },
+    {
+      "id": "w_makuu2_right",
+      "start": [
+        3.2,
+        3.6
+      ],
+      "end": [
+        3.2,
+        7.15
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "high"
+    },
+    {
+      "id": "w_makuu2_bottom",
+      "start": [
+        0,
+        7.15
+      ],
+      "end": [
+        3.2,
+        7.15
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "high"
+    },
+    {
+      "id": "w_keitio_left",
+      "start": [
+        3.2,
+        3.6
+      ],
+      "end": [
+        3.2,
+        7.15
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_keitio_right",
+      "start": [
+        8.8,
+        0
+      ],
+      "end": [
+        8.8,
+        7.15
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "high"
+    },
+    {
+      "id": "w_keitio_bottom",
+      "start": [
+        3.2,
+        7.15
+      ],
+      "end": [
+        8.8,
+        7.15
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "high"
+    },
+    {
+      "id": "w_eteinen_left",
+      "start": [
+        8.8,
+        3.6
+      ],
+      "end": [
+        8.8,
+        7.15
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "high"
+    },
+    {
+      "id": "w_eteinen_top",
+      "start": [
+        8.8,
+        3.6
+      ],
+      "end": [
+        10.8,
+        3.6
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "high"
+    },
+    {
+      "id": "w_eteinen_right",
+      "start": [
+        10.8,
+        3.6
+      ],
+      "end": [
+        10.8,
+        7.15
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "high"
+    },
+    {
+      "id": "w_apuk_left",
+      "start": [
+        10.8,
+        3.6
+      ],
+      "end": [
+        10.8,
+        7.15
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "high"
+    },
+    {
+      "id": "w_apuk_top",
+      "start": [
+        10.8,
+        3.6
+      ],
+      "end": [
+        13.5,
+        3.6
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "high"
+    },
+    {
+      "id": "w_suihku_left",
+      "start": [
+        10.8,
+        0
+      ],
+      "end": [
+        10.8,
+        3.6
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "high"
+    },
+    {
+      "id": "w_suihku_bottom",
+      "start": [
+        10.8,
+        3.6
+      ],
+      "end": [
+        13.5,
+        3.6
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "high"
+    },
+    {
+      "id": "w_varaus_bottom",
+      "start": [
+        10.8,
+        0
+      ],
+      "end": [
+        10.8,
+        2.2
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_varaus_split",
+      "start": [
+        10.8,
+        2.2
+      ],
+      "end": [
+        13.5,
+        2.2
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    }
+  ],
+  "doors": [
+    {
+      "id": "d_makuu1",
+      "wall_id": "w_makuu1_right",
+      "position_along_wall_m": 2.5,
+      "width_m": 0.9,
+      "height_m": 2.1,
+      "is_open": true,
+      "confidence": "high"
+    },
+    {
+      "id": "d_makuu2",
+      "wall_id": "w_makuu2_right",
+      "position_along_wall_m": 0.8,
+      "width_m": 0.9,
+      "height_m": 2.1,
+      "is_open": true,
+      "confidence": "high"
+    },
+    {
+      "id": "d_keitio_bottom",
+      "wall_id": "w_keitio_bottom",
+      "position_along_wall_m": 2.8,
+      "width_m": 0.9,
+      "height_m": 2.1,
+      "is_open": false,
+      "confidence": "medium"
+    },
+    {
+      "id": "d_eteinen_entry",
+      "wall_id": "w_eteinen_top",
+      "position_along_wall_m": 1.0,
+      "width_m": 0.9,
+      "height_m": 2.1,
+      "is_open": true,
+      "confidence": "high"
+    },
+    {
+      "id": "d_suihku",
+      "wall_id": "w_suihku_left",
+      "position_along_wall_m": 2.0,
+      "width_m": 0.9,
+      "height_m": 2.1,
+      "is_open": true,
+      "confidence": "high"
+    },
+    {
+      "id": "d_apuk",
+      "wall_id": "w_apuk_left",
+      "position_along_wall_m": 1.8,
+      "width_m": 0.9,
+      "height_m": 2.1,
+      "is_open": false,
+      "confidence": "medium"
+    },
+    {
+      "id": "d_outer_bottom_main",
+      "wall_id": "w_outer_bottom",
+      "position_along_wall_m": 7.0,
+      "width_m": 1.0,
+      "height_m": 2.1,
+      "is_open": false,
+      "confidence": "medium"
+    }
+  ],
+  "windows": [
+    {
+      "id": "win_makuu1_top",
+      "wall_id": "w_outer_top",
+      "position_along_wall_m": 1.6,
+      "width_m": 1.6,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "high"
+    },
+    {
+      "id": "win_olohone_top",
+      "wall_id": "w_outer_top",
+      "position_along_wall_m": 5.5,
+      "width_m": 2.2,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "high"
+    },
+    {
+      "id": "win_right_top",
+      "wall_id": "w_outer_top",
+      "position_along_wall_m": 10.5,
+      "width_m": 1.1,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "high"
+    },
+    {
+      "id": "win_keitio_bottom",
+      "wall_id": "w_outer_bottom",
+      "position_along_wall_m": 3.9,
+      "width_m": 1.5,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "high"
+    },
+    {
+      "id": "win_makuu2_left",
+      "wall_id": "w_outer_left",
+      "position_along_wall_m": 5.5,
+      "width_m": 1.1,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "high"
+    },
+    {
+      "id": "win_suihku_right",
+      "wall_id": "w_outer_right",
+      "position_along_wall_m": 2.0,
+      "width_m": 0.7,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "medium"
+    },
+    {
+      "id": "win_apuk_right",
+      "wall_id": "w_outer_right",
+      "position_along_wall_m": 5.5,
+      "width_m": 1.0,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "medium"
+    }
+  ],
+  "openings": [
+    {
+      "id": "op_olohone_keitio",
+      "wall_id": "w_keitio_right",
+      "position_along_wall_m": 2.0,
+      "width_m": 1.2,
+      "height_m": 2.1,
+      "confidence": "medium"
+    },
+    {
+      "id": "op_eteinen_apuk",
+      "wall_id": "w_apuk_top",
+      "position_along_wall_m": 1.0,
+      "width_m": 1.0,
+      "height_m": 2.1,
+      "confidence": "medium"
+    }
+  ],
+  "objects": [
+    {
+      "id": "obj_bed1",
+      "category": "bed",
+      "center": [
+        1.5,
+        1.8
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        1.4,
+        0.5,
+        2.0
+      ],
+      "room_id": "r_makuu1",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj_bed2",
+      "category": "bed",
+      "center": [
+        1.5,
+        5.5
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        1.4,
+        0.5,
+        2.0
+      ],
+      "room_id": "r_makuu2",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj_sofa",
+      "center": [
+        6.2,
+        2.5
+      ],
+      "category": "sofa",
+      "rotation_deg": 180,
+      "dimensions_m": [
+        2.2,
+        0.5,
+        0.9
+      ],
+      "room_id": "r_olohone",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj_tv",
+      "category": "television",
+      "center": [
+        6.2,
+        1.0
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        1.2,
+        0.5,
+        0.1
+      ],
+      "room_id": "r_olohone",
+      "confidence": "low"
+    },
+    {
+      "id": "obj_table_keitio",
+      "category": "table",
+      "center": [
+        5.5,
+        5.5
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        1.2,
+        0.5,
+        0.8
+      ],
+      "room_id": "r_keitio",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj_stove",
+      "category": "stove",
+      "center": [
+        4.2,
+        6.8
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.6,
+        0.5,
+        0.6
+      ],
+      "room_id": "r_keitio",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj_sink_keitio",
+      "category": "sink",
+      "center": [
+        3.6,
+        6.8
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.6,
+        0.5,
+        0.6
+      ],
+      "room_id": "r_keitio",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj_refrigerator",
+      "category": "refrigerator",
+      "center": [
+        3.2,
+        5.8
+      ],
+      "rotation_deg": 90,
+      "dimensions_m": [
+        0.6,
+        0.5,
+        0.7
+      ],
+      "room_id": "r_keitio",
+      "confidence": "low"
+    },
+    {
+      "id": "obj_stairs",
+      "category": "stairs",
+      "center": [
+        7.8,
+        6.2
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        1.2,
+        0.5,
+        1.8
+      ],
+      "room_id": "r_eteinen",
+      "confidence": "high"
+    },
+    {
+      "id": "obj_toilet_suihku",
+      "category": "toilet",
+      "center": [
+        12.5,
+        1.2
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.4,
+        0.5,
+        0.6
+      ],
+      "room_id": "r_suihku",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj_sink_suihku",
+      "category": "sink",
+      "center": [
+        12.8,
+        2.8
+      ],
+      "rotation_deg": 180,
+      "dimensions_m": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "room_id": "r_suihku",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj_washer",
+      "category": "washer",
+      "center": [
+        12.0,
+        6.5
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.6,
+        0.5,
+        0.6
+      ],
+      "room_id": "r_apuk",
+      "confidence": "low"
+    },
+    {
+      "id": "obj_storage_apuk",
+      "category": "storage",
+      "center": [
+        11.8,
+        5.5
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        1.0,
+        0.5,
+        0.5
+      ],
+      "room_id": "r_apuk",
+      "confidence": "low"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "r_makuu1",
+      "label": "bedroom"
+    },
+    {
+      "id": "r_makuu2",
+      "label": "bedroom"
+    },
+    {
+      "id": "r_olohone",
+      "label": "living_room"
+    },
+    {
+      "id": "r_keitio",
+      "label": "kitchen"
+    },
+    {
+      "id": "r_eteinen",
+      "label": "bathroom"
+    },
+    {
+      "id": "r_suihku",
+      "label": "bathroom"
+    },
+    {
+      "id": "r_varaus",
+      "label": "bathroom"
+    },
+    {
+      "id": "r_apuk",
+      "label": "storage"
+    }
+  ],
+  "estimated_scale_note": "Scale derived from printed dimensions on the plan. Bottom dimension shows 3890 mm span and 900 mm, 845 mm sub-dimensions. Right side dimension shows 4200 mm total height. Door widths are approximately 0.9 m confirming scale. 1 pixel \u2248 ~0.006 m at this resolution."
+}

@@ -1,0 +1,474 @@
+{
+  "estimated_scale_note": "No printed dimensions. Scale of ~0.01 m/px was back-solved from the printed room areas (C7.5 = 12.0 m\u00b2, C7.6 = 9.5 m\u00b2) and checked against a door swing of ~80 px (\u22480.8\u20130.9 m). Origin is the outer top-left wall corner (approx. pixel 100,55).",
+  "walls": [
+    {
+      "id": "W1",
+      "start": [
+        0,
+        0
+      ],
+      "end": [
+        9.1,
+        0
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.25,
+      "confidence": "high"
+    },
+    {
+      "id": "W2",
+      "start": [
+        9.1,
+        0
+      ],
+      "end": [
+        9.1,
+        8.82
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.25,
+      "confidence": "high"
+    },
+    {
+      "id": "W3",
+      "start": [
+        9.1,
+        8.82
+      ],
+      "end": [
+        0,
+        8.82
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.25,
+      "confidence": "high"
+    },
+    {
+      "id": "W4",
+      "start": [
+        0,
+        8.82
+      ],
+      "end": [
+        0,
+        0
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.25,
+      "confidence": "high"
+    },
+    {
+      "id": "W5",
+      "start": [
+        2.8,
+        0
+      ],
+      "end": [
+        2.8,
+        3.85
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.1,
+      "confidence": "medium"
+    },
+    {
+      "id": "W6",
+      "start": [
+        0,
+        3.85
+      ],
+      "end": [
+        2.8,
+        3.85
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.1,
+      "confidence": "medium"
+    },
+    {
+      "id": "W7",
+      "start": [
+        6.15,
+        0
+      ],
+      "end": [
+        6.15,
+        3.85
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.1,
+      "confidence": "medium"
+    },
+    {
+      "id": "W8",
+      "start": [
+        6.15,
+        3.85
+      ],
+      "end": [
+        9.1,
+        3.85
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.1,
+      "confidence": "medium"
+    },
+    {
+      "id": "W9",
+      "start": [
+        6.15,
+        4.55
+      ],
+      "end": [
+        9.1,
+        4.55
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    },
+    {
+      "id": "W10",
+      "start": [
+        6.15,
+        4.55
+      ],
+      "end": [
+        6.15,
+        8.82
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    },
+    {
+      "id": "W11",
+      "start": [
+        6.15,
+        6.85
+      ],
+      "end": [
+        9.1,
+        6.85
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    },
+    {
+      "id": "W12",
+      "start": [
+        7.35,
+        6.85
+      ],
+      "end": [
+        7.35,
+        8.82
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    },
+    {
+      "id": "W13",
+      "start": [
+        4.2,
+        5.45
+      ],
+      "end": [
+        4.2,
+        8.82
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.1,
+      "confidence": "medium"
+    },
+    {
+      "id": "W14",
+      "start": [
+        4.2,
+        7.75
+      ],
+      "end": [
+        6.15,
+        7.75
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.1,
+      "confidence": "medium"
+    }
+  ],
+  "doors": [
+    {
+      "id": "D1",
+      "wall_id": "W6",
+      "position_along_wall_m": 2.2,
+      "width_m": 0.8,
+      "height_m": 2.1,
+      "confidence": "medium"
+    },
+    {
+      "id": "D2",
+      "wall_id": "W7",
+      "position_along_wall_m": 3.45,
+      "width_m": 0.8,
+      "height_m": 2.1,
+      "confidence": "medium"
+    },
+    {
+      "id": "D3",
+      "wall_id": "W10",
+      "position_along_wall_m": 1.6,
+      "width_m": 0.8,
+      "height_m": 2.1,
+      "confidence": "low"
+    },
+    {
+      "id": "D4",
+      "wall_id": "W14",
+      "position_along_wall_m": 1.2,
+      "width_m": 0.8,
+      "height_m": 2.1,
+      "confidence": "low"
+    },
+    {
+      "id": "D5",
+      "wall_id": "W3",
+      "position_along_wall_m": 3.65,
+      "width_m": 0.9,
+      "height_m": 2.1,
+      "confidence": "medium"
+    },
+    {
+      "id": "D6",
+      "wall_id": "W11",
+      "position_along_wall_m": 1.95,
+      "width_m": 0.7,
+      "height_m": 2.1,
+      "confidence": "low"
+    }
+  ],
+  "windows": [
+    {
+      "id": "WN1",
+      "wall_id": "W1",
+      "position_along_wall_m": 1.6,
+      "width_m": 1.5,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "medium"
+    },
+    {
+      "id": "WN2",
+      "wall_id": "W1",
+      "position_along_wall_m": 4.5,
+      "width_m": 1.8,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "medium"
+    },
+    {
+      "id": "WN3",
+      "wall_id": "W1",
+      "position_along_wall_m": 7.4,
+      "width_m": 1.8,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "medium"
+    },
+    {
+      "id": "WN4",
+      "wall_id": "W3",
+      "position_along_wall_m": 7.05,
+      "width_m": 2.5,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "low"
+    }
+  ],
+  "openings": [],
+  "objects": [
+    {
+      "id": "O1",
+      "category": "storage",
+      "center": [
+        3.15,
+        1.6
+      ],
+      "rotation_deg": 90,
+      "dimensions_m": [
+        3.0,
+        2.2,
+        0.6
+      ],
+      "room_id": "C7.3",
+      "confidence": "low"
+    },
+    {
+      "id": "O2",
+      "category": "storage",
+      "center": [
+        3.5,
+        3.5
+      ],
+      "rotation_deg": 180,
+      "dimensions_m": [
+        1.4,
+        0.9,
+        0.6
+      ],
+      "room_id": "C7.3",
+      "confidence": "low"
+    },
+    {
+      "id": "O3",
+      "category": "stove",
+      "center": [
+        4.17,
+        3.5
+      ],
+      "rotation_deg": 180,
+      "dimensions_m": [
+        0.6,
+        0.9,
+        0.6
+      ],
+      "room_id": "C7.3",
+      "confidence": "low"
+    },
+    {
+      "id": "O4",
+      "category": "sink",
+      "center": [
+        3.2,
+        2.8
+      ],
+      "rotation_deg": 90,
+      "dimensions_m": [
+        0.5,
+        0.9,
+        0.5
+      ],
+      "room_id": "C7.3",
+      "confidence": "low"
+    },
+    {
+      "id": "O5",
+      "category": "bed",
+      "center": [
+        7.87,
+        2.17
+      ],
+      "rotation_deg": 90,
+      "dimensions_m": [
+        1.65,
+        0.5,
+        1.85
+      ],
+      "room_id": "C7.5",
+      "confidence": "low"
+    },
+    {
+      "id": "O6",
+      "category": "sofa",
+      "center": [
+        0.6,
+        6.45
+      ],
+      "rotation_deg": 90,
+      "dimensions_m": [
+        2.1,
+        0.8,
+        0.9
+      ],
+      "room_id": "C7.4",
+      "confidence": "low"
+    },
+    {
+      "id": "O7",
+      "category": "table",
+      "center": [
+        1.98,
+        6.42
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.65,
+        0.45,
+        1.05
+      ],
+      "room_id": "C7.4",
+      "confidence": "low"
+    },
+    {
+      "id": "O8",
+      "category": "chair",
+      "center": [
+        3.55,
+        6.02
+      ],
+      "rotation_deg": 270,
+      "dimensions_m": [
+        0.9,
+        0.8,
+        0.85
+      ],
+      "room_id": "C7.4",
+      "confidence": "low"
+    },
+    {
+      "id": "O9",
+      "category": "chair",
+      "center": [
+        3.55,
+        7.12
+      ],
+      "rotation_deg": 270,
+      "dimensions_m": [
+        0.9,
+        0.8,
+        0.95
+      ],
+      "room_id": "C7.4",
+      "confidence": "low"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "C7.1",
+      "label": "utility_room"
+    },
+    {
+      "id": "C7.2",
+      "label": "hallway"
+    },
+    {
+      "id": "C7.3",
+      "label": "kitchen"
+    },
+    {
+      "id": "C7.4",
+      "label": "living_room"
+    },
+    {
+      "id": "C7.5",
+      "label": "bedroom"
+    },
+    {
+      "id": "C7.6",
+      "label": "bedroom"
+    },
+    {
+      "id": "C7.7",
+      "label": "sauna"
+    },
+    {
+      "id": "C7.8",
+      "label": "bathroom"
+    },
+    {
+      "id": "C7.9",
+      "label": "bathroom"
+    }
+  ]
+}

@@ -25,3 +25,6 @@ data/
 # Secrets — never commit API keys
 *.key
 .envrc
+
+# Comparison images rebuilt when re-scoring saved results; they embed dataset images.
+results/*/panels/

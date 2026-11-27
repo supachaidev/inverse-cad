@@ -1,0 +1,527 @@
+{
+  "estimated_scale_note": "Scale from printed dimensions: 1710 cm overall width (~1683 px) and 1110 cm overall depth (~1085 px), giving ~0.0102 m/px. Origin set at the outer top-left corner of the building (pixel ~272,355).",
+  "walls": [
+    {
+      "id": "w_top",
+      "start": [
+        0.15,
+        0.12
+      ],
+      "end": [
+        16.95,
+        0.12
+      ],
+      "thickness_m": 0.3,
+      "confidence": "high"
+    },
+    {
+      "id": "w_right",
+      "start": [
+        16.95,
+        0.12
+      ],
+      "end": [
+        16.95,
+        10.95
+      ],
+      "thickness_m": 0.3,
+      "confidence": "high"
+    },
+    {
+      "id": "w_bottom",
+      "start": [
+        16.95,
+        10.95
+      ],
+      "end": [
+        0.15,
+        10.95
+      ],
+      "thickness_m": 0.3,
+      "confidence": "high"
+    },
+    {
+      "id": "w_left",
+      "start": [
+        0.15,
+        10.95
+      ],
+      "end": [
+        0.15,
+        0.12
+      ],
+      "thickness_m": 0.3,
+      "confidence": "high"
+    },
+    {
+      "id": "w_pesuh_bottom",
+      "start": [
+        0.15,
+        2.3
+      ],
+      "end": [
+        5.21,
+        2.3
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "w_sauna_left",
+      "start": [
+        2.77,
+        0.12
+      ],
+      "end": [
+        2.77,
+        2.3
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "w_sauna_right",
+      "start": [
+        4.6,
+        0.12
+      ],
+      "end": [
+        4.6,
+        2.3
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "w_kitchen_partition",
+      "start": [
+        7.7,
+        0.12
+      ],
+      "end": [
+        7.7,
+        3.4
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "w_khh_left",
+      "start": [
+        1.71,
+        2.3
+      ],
+      "end": [
+        1.71,
+        5.42
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "w_khh_right",
+      "start": [
+        5.21,
+        2.3
+      ],
+      "end": [
+        5.21,
+        6.65
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "w_tekn_wc",
+      "start": [
+        0.15,
+        3.73
+      ],
+      "end": [
+        1.71,
+        3.73
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "w_khh_bottom",
+      "start": [
+        0.15,
+        5.42
+      ],
+      "end": [
+        5.21,
+        5.42
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "w_vh_left",
+      "start": [
+        3.59,
+        5.42
+      ],
+      "end": [
+        3.59,
+        6.65
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "w_main_corridor",
+      "start": [
+        0.15,
+        6.65
+      ],
+      "end": [
+        10.75,
+        6.65
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "w_mh_tyotila",
+      "start": [
+        4.5,
+        6.65
+      ],
+      "end": [
+        4.5,
+        10.95
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "w_tyotila_makuuh",
+      "start": [
+        7.6,
+        6.65
+      ],
+      "end": [
+        7.6,
+        9.4
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "w_tk_left",
+      "start": [
+        10.65,
+        7.62
+      ],
+      "end": [
+        10.65,
+        10.95
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "w_tk_top",
+      "start": [
+        10.65,
+        7.62
+      ],
+      "end": [
+        13.75,
+        7.62
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "w_tk_wc",
+      "start": [
+        12.27,
+        7.62
+      ],
+      "end": [
+        12.27,
+        9.8
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "w_wc_right",
+      "start": [
+        13.75,
+        7.62
+      ],
+      "end": [
+        13.75,
+        10.95
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "w_vh2_top",
+      "start": [
+        12.27,
+        4.7
+      ],
+      "end": [
+        16.95,
+        4.7
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "w_vh2_left",
+      "start": [
+        13.7,
+        4.7
+      ],
+      "end": [
+        13.7,
+        6.75
+      ],
+      "confidence": "low"
+    }
+  ],
+  "doors": [
+    {
+      "id": "d_entry",
+      "wall_id": "w_left",
+      "position_along_wall_m": 4.85,
+      "width_m": 0.9,
+      "confidence": "medium"
+    },
+    {
+      "id": "d_pesuh",
+      "wall_id": "w_pesuh_bottom",
+      "position_along_wall_m": 2.05,
+      "width_m": 0.8,
+      "confidence": "low"
+    },
+    {
+      "id": "d_khh",
+      "wall_id": "w_khh_bottom",
+      "position_along_wall_m": 2.0,
+      "width_m": 0.8,
+      "confidence": "low"
+    },
+    {
+      "id": "d_mh",
+      "wall_id": "w_main_corridor",
+      "position_along_wall_m": 2.15,
+      "width_m": 0.8,
+      "confidence": "low"
+    },
+    {
+      "id": "d_tyotila",
+      "wall_id": "w_main_corridor",
+      "position_along_wall_m": 5.1,
+      "width_m": 0.8,
+      "confidence": "low"
+    },
+    {
+      "id": "d_makuuh1",
+      "wall_id": "w_main_corridor",
+      "position_along_wall_m": 7.9,
+      "width_m": 0.8,
+      "confidence": "low"
+    },
+    {
+      "id": "d_tk",
+      "wall_id": "w_tk_top",
+      "position_along_wall_m": 0.8,
+      "width_m": 0.8,
+      "confidence": "low"
+    },
+    {
+      "id": "d_wc2",
+      "wall_id": "w_tk_top",
+      "position_along_wall_m": 2.1,
+      "width_m": 0.8,
+      "confidence": "low"
+    },
+    {
+      "id": "d_khh_kitchen",
+      "wall_id": "w_khh_right",
+      "position_along_wall_m": 2.3,
+      "width_m": 0.8,
+      "confidence": "low"
+    }
+  ],
+  "windows": [
+    {
+      "id": "win_top1",
+      "wall_id": "w_top",
+      "position_along_wall_m": 10.11,
+      "width_m": 1.75,
+      "confidence": "medium"
+    },
+    {
+      "id": "win_top2",
+      "wall_id": "w_top",
+      "position_along_wall_m": 11.77,
+      "width_m": 1.5,
+      "confidence": "medium"
+    },
+    {
+      "id": "win_top3",
+      "wall_id": "w_top",
+      "position_along_wall_m": 13.26,
+      "width_m": 1.45,
+      "confidence": "medium"
+    },
+    {
+      "id": "win_bot1",
+      "wall_id": "w_bottom",
+      "position_along_wall_m": 7.88,
+      "width_m": 1.6,
+      "confidence": "medium"
+    },
+    {
+      "id": "win_bot2",
+      "wall_id": "w_bottom",
+      "position_along_wall_m": 1.63,
+      "width_m": 1.6,
+      "confidence": "medium"
+    }
+  ],
+  "openings": [],
+  "objects": [
+    {
+      "id": "o_fireplace",
+      "category": "fireplace",
+      "center": [
+        9.73,
+        6.24
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.85,
+        1.2,
+        0.6
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "o_toilet1",
+      "category": "toilet",
+      "center": [
+        0.6,
+        4.1
+      ],
+      "rotation_deg": 90,
+      "dimensions_m": [
+        0.4,
+        0.8,
+        0.65
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "o_toilet2",
+      "category": "toilet",
+      "center": [
+        12.78,
+        9.4
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.4,
+        0.8,
+        0.65
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "o_sink_wc1",
+      "category": "sink",
+      "center": [
+        0.4,
+        4.9
+      ],
+      "rotation_deg": 90,
+      "dimensions_m": [
+        0.5,
+        0.9,
+        0.4
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "o_sink_wc2",
+      "category": "sink",
+      "center": [
+        13.5,
+        8.2
+      ],
+      "rotation_deg": 270,
+      "dimensions_m": [
+        0.5,
+        0.9,
+        0.4
+      ],
+      "confidence": "low"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "r_pesuh",
+      "label": "bathroom"
+    },
+    {
+      "id": "r_sauna",
+      "label": "sauna"
+    },
+    {
+      "id": "r_kitchen",
+      "label": "kitchen"
+    },
+    {
+      "id": "r_olohuone",
+      "label": "living_room"
+    },
+    {
+      "id": "r_tekn",
+      "label": "technical_room"
+    },
+    {
+      "id": "r_wc1",
+      "label": "bathroom"
+    },
+    {
+      "id": "r_khh",
+      "label": "utility_room"
+    },
+    {
+      "id": "r_et1",
+      "label": "hallway"
+    },
+    {
+      "id": "r_vh1",
+      "label": "closet"
+    },
+    {
+      "id": "r_ruokailu",
+      "label": "dining_room"
+    },
+    {
+      "id": "r_et2",
+      "label": "hallway"
+    },
+    {
+      "id": "r_vh2",
+      "label": "closet"
+    },
+    {
+      "id": "r_mh",
+      "label": "bedroom"
+    },
+    {
+      "id": "r_tyotila",
+      "label": "office"
+    },
+    {
+      "id": "r_makuuh1",
+      "label": "bedroom"
+    },
+    {
+      "id": "r_tk",
+      "label": "closet"
+    },
+    {
+      "id": "r_wc2",
+      "label": "bathroom"
+    },
+    {
+      "id": "r_makuuh2",
+      "label": "bedroom"
+    }
+  ]
+}

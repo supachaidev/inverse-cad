@@ -1,0 +1,696 @@
+{
+  "walls": [
+    {
+      "id": "w1",
+      "start": [
+        0.0,
+        0.0
+      ],
+      "end": [
+        13.5,
+        0.0
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "high"
+    },
+    {
+      "id": "w2",
+      "start": [
+        13.5,
+        0.0
+      ],
+      "end": [
+        13.5,
+        5.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "high"
+    },
+    {
+      "id": "w3",
+      "start": [
+        13.5,
+        5.5
+      ],
+      "end": [
+        17.5,
+        5.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "high"
+    },
+    {
+      "id": "w4",
+      "start": [
+        17.5,
+        5.5
+      ],
+      "end": [
+        17.5,
+        14.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "high"
+    },
+    {
+      "id": "w5",
+      "start": [
+        17.5,
+        14.5
+      ],
+      "end": [
+        8.5,
+        14.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "high"
+    },
+    {
+      "id": "w6",
+      "start": [
+        8.5,
+        14.5
+      ],
+      "end": [
+        8.5,
+        8.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "high"
+    },
+    {
+      "id": "w7",
+      "start": [
+        8.5,
+        8.5
+      ],
+      "end": [
+        0.0,
+        8.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "high"
+    },
+    {
+      "id": "w8",
+      "start": [
+        0.0,
+        8.5
+      ],
+      "end": [
+        0.0,
+        0.0
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "high"
+    },
+    {
+      "id": "w9",
+      "start": [
+        0.0,
+        5.5
+      ],
+      "end": [
+        8.5,
+        5.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "high"
+    },
+    {
+      "id": "w10",
+      "start": [
+        3.8,
+        0.0
+      ],
+      "end": [
+        3.8,
+        5.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "high"
+    },
+    {
+      "id": "w11",
+      "start": [
+        6.5,
+        0.0
+      ],
+      "end": [
+        6.5,
+        5.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "high"
+    },
+    {
+      "id": "w12",
+      "start": [
+        9.5,
+        0.0
+      ],
+      "end": [
+        9.5,
+        5.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "high"
+    },
+    {
+      "id": "w13",
+      "start": [
+        9.5,
+        5.5
+      ],
+      "end": [
+        9.5,
+        8.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "medium"
+    },
+    {
+      "id": "w14",
+      "start": [
+        13.5,
+        5.5
+      ],
+      "end": [
+        13.5,
+        8.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "medium"
+    },
+    {
+      "id": "w15",
+      "start": [
+        9.5,
+        8.5
+      ],
+      "end": [
+        13.5,
+        8.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "medium"
+    },
+    {
+      "id": "w16",
+      "start": [
+        10.5,
+        5.5
+      ],
+      "end": [
+        10.5,
+        8.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    },
+    {
+      "id": "w17",
+      "start": [
+        10.5,
+        7.0
+      ],
+      "end": [
+        13.5,
+        7.0
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    },
+    {
+      "id": "w18",
+      "start": [
+        8.5,
+        8.5
+      ],
+      "end": [
+        8.5,
+        14.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "high"
+    },
+    {
+      "id": "w19",
+      "start": [
+        8.5,
+        10.5
+      ],
+      "end": [
+        13.5,
+        10.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "medium"
+    },
+    {
+      "id": "w20",
+      "start": [
+        13.5,
+        8.5
+      ],
+      "end": [
+        13.5,
+        14.5
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "high"
+    }
+  ],
+  "doors": [
+    {
+      "id": "d1",
+      "wall_id": "w8",
+      "position_along_wall_m": 7.3,
+      "width_m": 0.9,
+      "height_m": 2.1,
+      "is_open": true,
+      "confidence": "high"
+    },
+    {
+      "id": "d2",
+      "wall_id": "w10",
+      "position_along_wall_m": 4.5,
+      "width_m": 0.9,
+      "height_m": 2.1,
+      "is_open": true,
+      "confidence": "high"
+    },
+    {
+      "id": "d3",
+      "wall_id": "w11",
+      "position_along_wall_m": 4.5,
+      "width_m": 0.9,
+      "height_m": 2.1,
+      "is_open": true,
+      "confidence": "high"
+    },
+    {
+      "id": "d4",
+      "wall_id": "w12",
+      "position_along_wall_m": 4.5,
+      "width_m": 0.9,
+      "height_m": 2.1,
+      "is_open": true,
+      "confidence": "high"
+    },
+    {
+      "id": "d5",
+      "wall_id": "w9",
+      "position_along_wall_m": 7.0,
+      "width_m": 1.0,
+      "height_m": 2.1,
+      "is_open": true,
+      "confidence": "medium"
+    },
+    {
+      "id": "d6",
+      "wall_id": "w13",
+      "position_along_wall_m": 1.5,
+      "width_m": 0.8,
+      "height_m": 2.1,
+      "is_open": true,
+      "confidence": "medium"
+    },
+    {
+      "id": "d7",
+      "wall_id": "w16",
+      "position_along_wall_m": 1.0,
+      "width_m": 0.8,
+      "height_m": 2.1,
+      "is_open": true,
+      "confidence": "medium"
+    },
+    {
+      "id": "d8",
+      "wall_id": "w17",
+      "position_along_wall_m": 1.5,
+      "width_m": 0.8,
+      "height_m": 2.1,
+      "is_open": true,
+      "confidence": "medium"
+    },
+    {
+      "id": "d9",
+      "wall_id": "w19",
+      "position_along_wall_m": 1.5,
+      "width_m": 0.9,
+      "height_m": 2.1,
+      "is_open": true,
+      "confidence": "medium"
+    },
+    {
+      "id": "d10",
+      "wall_id": "w5",
+      "position_along_wall_m": 3.0,
+      "width_m": 0.9,
+      "height_m": 2.1,
+      "is_open": true,
+      "confidence": "medium"
+    },
+    {
+      "id": "d11",
+      "wall_id": "w5",
+      "position_along_wall_m": 5.5,
+      "width_m": 1.0,
+      "height_m": 2.1,
+      "is_open": true,
+      "confidence": "medium"
+    },
+    {
+      "id": "d12",
+      "wall_id": "w4",
+      "position_along_wall_m": 12.5,
+      "width_m": 0.9,
+      "height_m": 2.1,
+      "is_open": true,
+      "confidence": "medium"
+    }
+  ],
+  "windows": [
+    {
+      "id": "win1",
+      "wall_id": "w1",
+      "position_along_wall_m": 1.8,
+      "width_m": 1.8,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "high"
+    },
+    {
+      "id": "win2",
+      "wall_id": "w1",
+      "position_along_wall_m": 7.5,
+      "width_m": 1.8,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "high"
+    },
+    {
+      "id": "win3",
+      "wall_id": "w1",
+      "position_along_wall_m": 11.5,
+      "width_m": 1.8,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "high"
+    },
+    {
+      "id": "win4",
+      "wall_id": "w8",
+      "position_along_wall_m": 2.5,
+      "width_m": 1.8,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "high"
+    },
+    {
+      "id": "win5",
+      "wall_id": "w7",
+      "position_along_wall_m": 2.0,
+      "width_m": 1.8,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "high"
+    },
+    {
+      "id": "win6",
+      "wall_id": "w7",
+      "position_along_wall_m": 5.5,
+      "width_m": 1.5,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "high"
+    },
+    {
+      "id": "win7",
+      "wall_id": "w2",
+      "position_along_wall_m": 2.5,
+      "width_m": 1.8,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "high"
+    },
+    {
+      "id": "win8",
+      "wall_id": "w4",
+      "position_along_wall_m": 2.0,
+      "width_m": 0.9,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "medium"
+    },
+    {
+      "id": "win9",
+      "wall_id": "w4",
+      "position_along_wall_m": 5.0,
+      "width_m": 0.9,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "medium"
+    }
+  ],
+  "openings": [
+    {
+      "id": "op1",
+      "wall_id": "w9",
+      "position_along_wall_m": 2.0,
+      "width_m": 1.2,
+      "height_m": 2.1,
+      "confidence": "medium"
+    },
+    {
+      "id": "op2",
+      "wall_id": "w3",
+      "position_along_wall_m": 2.0,
+      "width_m": 1.5,
+      "height_m": 2.1,
+      "confidence": "medium"
+    }
+  ],
+  "objects": [
+    {
+      "id": "obj1",
+      "category": "sink",
+      "center": [
+        5.2,
+        0.5
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.6,
+        0.9,
+        0.5
+      ],
+      "room_id": "room_kitchen",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj2",
+      "category": "stove",
+      "center": [
+        5.8,
+        0.5
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.6,
+        0.9,
+        0.6
+      ],
+      "room_id": "room_kitchen",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj3",
+      "category": "refrigerator",
+      "center": [
+        6.3,
+        1.5
+      ],
+      "rotation_deg": 90,
+      "dimensions_m": [
+        0.6,
+        1.8,
+        0.6
+      ],
+      "room_id": "room_kitchen",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj4",
+      "category": "sink",
+      "center": [
+        11.2,
+        7.5
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.5,
+        0.9,
+        0.5
+      ],
+      "room_id": "room_bathroom",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj5",
+      "category": "toilet",
+      "center": [
+        12.5,
+        6.3
+      ],
+      "rotation_deg": 180,
+      "dimensions_m": [
+        0.5,
+        0.9,
+        0.7
+      ],
+      "room_id": "room_wc",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj6",
+      "category": "bathtub",
+      "center": [
+        14.8,
+        7.2
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.8,
+        0.9,
+        1.6
+      ],
+      "room_id": "room_bathroom2",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj7",
+      "category": "washer",
+      "center": [
+        14.5,
+        6.3
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.6,
+        0.9,
+        0.6
+      ],
+      "room_id": "room_bathroom2",
+      "confidence": "low"
+    },
+    {
+      "id": "obj8",
+      "category": "stairs",
+      "center": [
+        15.5,
+        7.5
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        1.5,
+        0.9,
+        2.5
+      ],
+      "room_id": "room_stairs",
+      "confidence": "medium"
+    },
+    {
+      "id": "obj9",
+      "category": "storage",
+      "center": [
+        9.5,
+        12.0
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.8,
+        0.9,
+        0.5
+      ],
+      "room_id": "room_var",
+      "confidence": "low"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "room_mh1",
+      "label": "bedroom"
+    },
+    {
+      "id": "room_kitchen",
+      "label": "kitchen"
+    },
+    {
+      "id": "room_mh2",
+      "label": "bedroom"
+    },
+    {
+      "id": "room_mh3",
+      "label": "bedroom"
+    },
+    {
+      "id": "room_oh",
+      "label": "living_room"
+    },
+    {
+      "id": "room_et1",
+      "label": "bathroom"
+    },
+    {
+      "id": "room_et2",
+      "label": "bathroom"
+    },
+    {
+      "id": "room_wc",
+      "label": "bathroom"
+    },
+    {
+      "id": "room_bathroom2",
+      "label": "bathroom"
+    },
+    {
+      "id": "room_stairs",
+      "label": "stairs"
+    },
+    {
+      "id": "room_var",
+      "label": "storage"
+    },
+    {
+      "id": "room_tk1",
+      "label": "storage"
+    },
+    {
+      "id": "room_tk2",
+      "label": "storage"
+    }
+  ],
+  "estimated_scale_note": "Scale estimated by assuming interior doors labeled \"O 09\" are 0.9 m wide. Matching door swing arcs in the plan to 0.9 m yields approximately 1 pixel \u2248 0.025 m, giving overall building footprint of roughly 17.5 m \u00d7 14.5 m."
+}

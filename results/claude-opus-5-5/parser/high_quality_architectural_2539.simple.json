@@ -1,0 +1,450 @@
+{
+  "estimated_scale_note": "Scale from printed bottom dimensions (1800 / 7200 / 1800 mm); roughly 0.01 m per pixel. Origin set at the outer top-left corner of the main log wall (about px 100,128). The terrace was not modeled as walls.",
+  "walls": [
+    {
+      "id": "w_top",
+      "start": [
+        0,
+        0
+      ],
+      "end": [
+        10.4,
+        0
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "w_left",
+      "start": [
+        0,
+        0
+      ],
+      "end": [
+        0,
+        4.62
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "w_right",
+      "start": [
+        10.4,
+        0
+      ],
+      "end": [
+        10.4,
+        4.52
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "w_tk_bottom",
+      "start": [
+        0,
+        4.62
+      ],
+      "end": [
+        1.8,
+        4.62
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "w_tupa_left",
+      "start": [
+        1.8,
+        2.87
+      ],
+      "end": [
+        1.8,
+        8.62
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "w_tupa_bottom",
+      "start": [
+        1.8,
+        8.62
+      ],
+      "end": [
+        8.65,
+        8.62
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "w_tupa_right",
+      "start": [
+        8.65,
+        4.52
+      ],
+      "end": [
+        8.65,
+        8.62
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "w_puku_bottom",
+      "start": [
+        8.65,
+        4.52
+      ],
+      "end": [
+        10.4,
+        4.52
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "w_mh_bottom",
+      "start": [
+        0,
+        2.87
+      ],
+      "end": [
+        6.0,
+        2.87
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "w_mh_divider",
+      "start": [
+        3.7,
+        0
+      ],
+      "end": [
+        3.7,
+        2.87
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "w_bath_west",
+      "start": [
+        6.85,
+        0
+      ],
+      "end": [
+        6.85,
+        3.52
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "w_pesu_west",
+      "start": [
+        8.55,
+        0
+      ],
+      "end": [
+        8.55,
+        4.47
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "w_pesu_puku",
+      "start": [
+        8.55,
+        2.52
+      ],
+      "end": [
+        10.4,
+        2.52
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "w_sauna_bottom",
+      "start": [
+        6.85,
+        1.97
+      ],
+      "end": [
+        8.55,
+        1.97
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "w_wc_bottom",
+      "start": [
+        6.85,
+        3.47
+      ],
+      "end": [
+        8.55,
+        3.47
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "doors": [
+    {
+      "id": "d_mh1",
+      "wall_id": "w_mh_bottom",
+      "position_along_wall_m": 2.4,
+      "width_m": 0.8,
+      "confidence": "high"
+    },
+    {
+      "id": "d_mh2",
+      "wall_id": "w_mh_bottom",
+      "position_along_wall_m": 4.4,
+      "width_m": 0.8,
+      "confidence": "high"
+    },
+    {
+      "id": "d_tk",
+      "wall_id": "w_tupa_left",
+      "position_along_wall_m": 1.1,
+      "width_m": 0.8,
+      "confidence": "high"
+    },
+    {
+      "id": "d_tk_ext",
+      "wall_id": "w_tk_bottom",
+      "position_along_wall_m": 1.0,
+      "width_m": 0.8,
+      "confidence": "medium"
+    },
+    {
+      "id": "d_sauna",
+      "wall_id": "w_pesu_west",
+      "position_along_wall_m": 1.27,
+      "width_m": 0.7,
+      "confidence": "medium"
+    },
+    {
+      "id": "d_wc",
+      "wall_id": "w_pesu_west",
+      "position_along_wall_m": 2.97,
+      "width_m": 0.7,
+      "confidence": "medium"
+    },
+    {
+      "id": "d_puku",
+      "wall_id": "w_pesu_west",
+      "position_along_wall_m": 3.97,
+      "width_m": 0.8,
+      "confidence": "medium"
+    },
+    {
+      "id": "d_pesu",
+      "wall_id": "w_pesu_puku",
+      "position_along_wall_m": 0.6,
+      "width_m": 0.8,
+      "confidence": "medium"
+    },
+    {
+      "id": "d_front",
+      "wall_id": "w_tupa_bottom",
+      "position_along_wall_m": 3.4,
+      "width_m": 0.9,
+      "confidence": "high"
+    },
+    {
+      "id": "d_side",
+      "wall_id": "w_puku_bottom",
+      "position_along_wall_m": 0.7,
+      "width_m": 0.8,
+      "confidence": "medium"
+    }
+  ],
+  "windows": [
+    {
+      "id": "win_mh1",
+      "wall_id": "w_top",
+      "position_along_wall_m": 1.9,
+      "width_m": 1.2,
+      "confidence": "medium"
+    },
+    {
+      "id": "win_mh2",
+      "wall_id": "w_top",
+      "position_along_wall_m": 4.97,
+      "width_m": 1.2,
+      "confidence": "medium"
+    },
+    {
+      "id": "win_sauna",
+      "wall_id": "w_top",
+      "position_along_wall_m": 7.6,
+      "width_m": 0.6,
+      "confidence": "low"
+    },
+    {
+      "id": "win_pesu",
+      "wall_id": "w_right",
+      "position_along_wall_m": 0.7,
+      "width_m": 0.6,
+      "confidence": "low"
+    },
+    {
+      "id": "win_tupa1",
+      "wall_id": "w_tupa_bottom",
+      "position_along_wall_m": 1.75,
+      "width_m": 2.0,
+      "confidence": "medium"
+    },
+    {
+      "id": "win_tupa2",
+      "wall_id": "w_tupa_bottom",
+      "position_along_wall_m": 5.07,
+      "width_m": 2.0,
+      "confidence": "medium"
+    }
+  ],
+  "openings": [],
+  "objects": [
+    {
+      "id": "o_stairs",
+      "category": "stairs",
+      "center": [
+        6.45,
+        2.82
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        0.7,
+        2.5,
+        1.5
+      ],
+      "room_id": "r_tupa",
+      "confidence": "medium"
+    },
+    {
+      "id": "o_fireplace",
+      "category": "fireplace",
+      "center": [
+        5.53,
+        3.22
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        1.15,
+        1.5,
+        0.8
+      ],
+      "room_id": "r_tupa",
+      "confidence": "medium"
+    },
+    {
+      "id": "o_counter",
+      "category": "storage",
+      "center": [
+        2.72,
+        4.87
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        1.65,
+        0.9,
+        0.7
+      ],
+      "room_id": "r_tupa",
+      "confidence": "medium"
+    },
+    {
+      "id": "o_stove",
+      "category": "stove",
+      "center": [
+        2.18,
+        5.62
+      ],
+      "rotation_deg": 90,
+      "dimensions_m": [
+        0.5,
+        0.9,
+        0.5
+      ],
+      "room_id": "r_tupa",
+      "confidence": "medium"
+    },
+    {
+      "id": "o_sink_kitchen",
+      "category": "sink",
+      "center": [
+        2.15,
+        6.4
+      ],
+      "rotation_deg": 90,
+      "dimensions_m": [
+        0.6,
+        0.9,
+        0.4
+      ],
+      "room_id": "r_tupa",
+      "confidence": "medium"
+    },
+    {
+      "id": "o_toilet",
+      "category": "toilet",
+      "center": [
+        7.25,
+        2.97
+      ],
+      "rotation_deg": 90,
+      "dimensions_m": [
+        0.4,
+        0.8,
+        0.6
+      ],
+      "room_id": "r_wc",
+      "confidence": "medium"
+    },
+    {
+      "id": "o_sauna_stove",
+      "category": "stove",
+      "center": [
+        8.25,
+        0.3
+      ],
+      "rotation_deg": 180,
+      "dimensions_m": [
+        0.4,
+        0.8,
+        0.5
+      ],
+      "room_id": "r_sauna",
+      "confidence": "low"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "r_mh1",
+      "label": "bedroom"
+    },
+    {
+      "id": "r_mh2",
+      "label": "bedroom"
+    },
+    {
+      "id": "r_tk",
+      "label": "storage"
+    },
+    {
+      "id": "r_tupa",
+      "label": "living_room"
+    },
+    {
+      "id": "r_sauna",
+      "label": "sauna"
+    },
+    {
+      "id": "r_pesu",
+      "label": "bathroom"
+    },
+    {
+      "id": "r_wc",
+      "label": "bathroom"
+    },
+    {
+      "id": "r_puku",
+      "label": "dressing_room"
+    }
+  ]
+}

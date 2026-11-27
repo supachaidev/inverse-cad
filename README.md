@@ -146,6 +146,8 @@ python eval_cubicasa.py \
 Per-sample parser outputs are cached at `out/eval/parser/<sample_id>.simple.json`,
 so re-running with the same IDs won't re-invoke the API.
 
+Saved scores and parser outputs from past runs are in [`results/`](results/README.md).
+
 ## What this prototype does NOT do
 
 - Doesn't recover scale precisely without printed dimensions (Claude estimates from a 0.9 m door).

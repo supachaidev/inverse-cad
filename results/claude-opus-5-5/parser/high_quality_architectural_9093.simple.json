@@ -1,0 +1,397 @@
+{
+  "estimated_scale_note": "No printed dimensions; scale back-solved from the entrance door (~95 px \u2248 0.9 m), giving ~0.0095 m/px. Origin is the image top-left pixel. The plan is drawn rotated, with the balcony at the top.",
+  "walls": [
+    {
+      "id": "w_top",
+      "start": [
+        0.57,
+        2.85
+      ],
+      "end": [
+        6.89,
+        2.85
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.3,
+      "confidence": "high"
+    },
+    {
+      "id": "w_left",
+      "start": [
+        0.57,
+        2.85
+      ],
+      "end": [
+        0.57,
+        11.54
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.3,
+      "confidence": "high"
+    },
+    {
+      "id": "w_right",
+      "start": [
+        6.89,
+        2.85
+      ],
+      "end": [
+        6.89,
+        9.88
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.3,
+      "confidence": "high"
+    },
+    {
+      "id": "w_bottom_right",
+      "start": [
+        4.42,
+        9.88
+      ],
+      "end": [
+        6.89,
+        9.88
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "high"
+    },
+    {
+      "id": "w_entrance",
+      "start": [
+        2.95,
+        9.88
+      ],
+      "end": [
+        4.42,
+        9.88
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "high"
+    },
+    {
+      "id": "w_kitchen_right",
+      "start": [
+        2.95,
+        8.46
+      ],
+      "end": [
+        2.95,
+        11.54
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.2,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_bottom",
+      "start": [
+        0.57,
+        11.54
+      ],
+      "end": [
+        2.95,
+        11.54
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.3,
+      "confidence": "high"
+    },
+    {
+      "id": "w_partition",
+      "start": [
+        4.42,
+        2.85
+      ],
+      "end": [
+        4.42,
+        9.88
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_mh_bottom",
+      "start": [
+        4.42,
+        7.03
+      ],
+      "end": [
+        6.89,
+        7.03
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "high"
+    },
+    {
+      "id": "w_sk_top",
+      "start": [
+        4.42,
+        8.17
+      ],
+      "end": [
+        5.08,
+        8.17
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    },
+    {
+      "id": "w_sk_right",
+      "start": [
+        5.08,
+        8.17
+      ],
+      "end": [
+        5.08,
+        9.79
+      ],
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "confidence": "medium"
+    }
+  ],
+  "doors": [
+    {
+      "id": "d_balcony",
+      "wall_id": "w_top",
+      "position_along_wall_m": 3.28,
+      "width_m": 0.95,
+      "height_m": 2.1,
+      "confidence": "high"
+    },
+    {
+      "id": "d_entrance",
+      "wall_id": "w_entrance",
+      "position_along_wall_m": 0.88,
+      "width_m": 0.9,
+      "height_m": 2.1,
+      "confidence": "high"
+    },
+    {
+      "id": "d_bathroom",
+      "wall_id": "w_partition",
+      "position_along_wall_m": 4.7,
+      "width_m": 0.85,
+      "height_m": 2.1,
+      "confidence": "medium"
+    }
+  ],
+  "windows": [
+    {
+      "id": "win_top1",
+      "wall_id": "w_top",
+      "position_along_wall_m": 1.71,
+      "width_m": 1.43,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "high"
+    },
+    {
+      "id": "win_top2",
+      "wall_id": "w_top",
+      "position_along_wall_m": 5.23,
+      "width_m": 1.05,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "high"
+    },
+    {
+      "id": "win_left1",
+      "wall_id": "w_left",
+      "position_along_wall_m": 4.56,
+      "width_m": 0.86,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "high"
+    },
+    {
+      "id": "win_left2",
+      "wall_id": "w_left",
+      "position_along_wall_m": 7.6,
+      "width_m": 0.57,
+      "height_m": 1.2,
+      "sill_height_m": 0.9,
+      "confidence": "medium"
+    }
+  ],
+  "openings": [
+    {
+      "id": "o_mh1",
+      "wall_id": "w_partition",
+      "position_along_wall_m": 0.84,
+      "width_m": 1.0,
+      "height_m": 2.1,
+      "confidence": "low"
+    },
+    {
+      "id": "o_mh2",
+      "wall_id": "w_partition",
+      "position_along_wall_m": 2.88,
+      "width_m": 0.8,
+      "height_m": 2.1,
+      "confidence": "low"
+    }
+  ],
+  "objects": [
+    {
+      "id": "o_toilet",
+      "category": "toilet",
+      "center": [
+        6.48,
+        8.2
+      ],
+      "rotation_deg": 90,
+      "dimensions_m": [
+        0.4,
+        0.8,
+        0.65
+      ],
+      "room_id": "r_ph",
+      "confidence": "medium"
+    },
+    {
+      "id": "o_bath_sink",
+      "category": "sink",
+      "center": [
+        6.6,
+        7.53
+      ],
+      "rotation_deg": 90,
+      "dimensions_m": [
+        0.6,
+        0.85,
+        0.45
+      ],
+      "room_id": "r_ph",
+      "confidence": "medium"
+    },
+    {
+      "id": "o_kitchen_counter",
+      "category": "storage",
+      "center": [
+        2.61,
+        9.64
+      ],
+      "rotation_deg": 270,
+      "dimensions_m": [
+        2.3,
+        0.9,
+        0.6
+      ],
+      "room_id": "r_kk",
+      "confidence": "medium"
+    },
+    {
+      "id": "o_kitchen_sink",
+      "category": "sink",
+      "center": [
+        2.56,
+        9.4
+      ],
+      "rotation_deg": 270,
+      "dimensions_m": [
+        0.6,
+        0.9,
+        0.5
+      ],
+      "room_id": "r_kk",
+      "confidence": "medium"
+    },
+    {
+      "id": "o_dishwasher",
+      "category": "dishwasher",
+      "center": [
+        2.7,
+        8.7
+      ],
+      "rotation_deg": 270,
+      "dimensions_m": [
+        0.6,
+        0.85,
+        0.6
+      ],
+      "room_id": "r_kk",
+      "confidence": "low"
+    },
+    {
+      "id": "o_fridge",
+      "category": "refrigerator",
+      "center": [
+        1.24,
+        11.21
+      ],
+      "rotation_deg": 180,
+      "dimensions_m": [
+        0.6,
+        1.8,
+        0.6
+      ],
+      "room_id": "r_kk",
+      "confidence": "medium"
+    },
+    {
+      "id": "o_hall_wardrobe",
+      "category": "storage",
+      "center": [
+        4.75,
+        9.0
+      ],
+      "rotation_deg": 90,
+      "dimensions_m": [
+        1.5,
+        2.0,
+        0.6
+      ],
+      "room_id": "r_et",
+      "confidence": "medium"
+    },
+    {
+      "id": "o_mh_wardrobe",
+      "category": "storage",
+      "center": [
+        5.68,
+        6.6
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        2.3,
+        2.0,
+        0.6
+      ],
+      "room_id": "r_mh",
+      "confidence": "medium"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "r_oh",
+      "label": "living_room"
+    },
+    {
+      "id": "r_mh",
+      "label": "bedroom"
+    },
+    {
+      "id": "r_ph",
+      "label": "bathroom"
+    },
+    {
+      "id": "r_kk",
+      "label": "kitchen"
+    },
+    {
+      "id": "r_et",
+      "label": "hallway"
+    },
+    {
+      "id": "r_parv",
+      "label": "balcony"
+    }
+  ]
+}
