@@ -20,7 +20,7 @@ Usage:
         --out-dir out/eval \\
         --limit 10            # quick smoke test
         [--dry-run]           # skip parser invocation; GT-only stats + panels
-        [--model claude-sonnet-4-6]
+        [--model claude-opus-5-5]
 """
 
 import argparse
@@ -34,6 +34,8 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
+
+from parse_floorplan import DEFAULT_MODEL
 
 SVG_NS = "{http://www.w3.org/2000/svg}"
 
@@ -332,7 +334,7 @@ def main():
     ap.add_argument("--root", required=True)
     ap.add_argument("--samples-file", required=True)
     ap.add_argument("--out-dir", required=True)
-    ap.add_argument("--model", default="claude-sonnet-4-6")
+    ap.add_argument("--model", default=DEFAULT_MODEL)
     ap.add_argument("--limit", type=int, default=0, help="0 = all samples")
     ap.add_argument("--dry-run", action="store_true",
                     help="Skip parser; emit GT-only stats and panels.")

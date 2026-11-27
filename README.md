@@ -2,8 +2,8 @@
 
 Three pieces:
 
-1. `parse_floorplan.py` — calls Claude vision with a constrained tool schema,
-   then converts the response into a CapturedRoom-shaped JSON envelope
+1. `parse_floorplan.py` — calls Claude vision with a JSON schema (structured
+   outputs), then converts the response into a CapturedRoom-shaped JSON envelope
    (walls/doors/windows/openings/objects, with 4×4 transforms, dimensions,
    identifiers, parent IDs, confidence).
 2. `viewer/index.html` — Three.js viewer that reads the JSON and renders
@@ -45,14 +45,15 @@ With the venv active:
 
 ```bash
 python server.py            # then open http://127.0.0.1:8000
-# options: --port 8000  --host 127.0.0.1  --model claude-sonnet-4-6
+# options: --port 8000  --host 127.0.0.1  --model claude-opus-5-5
 ```
 
 Stop the server with Ctrl+C.
 
 Drop a floor plan image onto the window, click the dropzone to pick one, or
 paste one from the clipboard. The server sends it to Claude (one API call per
-upload, usually well under a minute) and the 3D model appears when it returns. Use
+upload, about 15 s for a simple plan and 1–2 minutes for a dense one) and the
+3D model appears when it returns. Use
 **Download RoomPlan JSON** to keep the result. Drag to orbit, right-drag to
 pan, scroll to zoom.
 
@@ -94,15 +95,21 @@ viewer also works without the server: open `viewer/index.html` directly.
 `dimensions` is `[width, height, depth]` in meters.
 Coordinate system: right-handed, Y-up, meters.
 
-## Switching models
+## Model
 
-Default is `claude-sonnet-4-6` (fast, cheap enough). For better quality at
-higher cost:
+Default is `claude-opus-5-5` at `high` effort (`DEFAULT_MODEL` and `EFFORT` in
+`parse_floorplan.py`). On CubiCasa5K plans a parse averages about 5k input and
+6k output tokens, roughly $0.13. For a cheaper run:
 
 ```bash
-python parse_floorplan.py plan.png out/plan --model claude-opus-4-7
-python server.py --model claude-opus-4-7
+python parse_floorplan.py plan.png out/plan --model claude-sonnet-5-5
+python server.py --model claude-sonnet-5-5
 ```
+
+The parser relies on structured outputs, so `--model` must name a model that
+supports them. Opus 5.5 can decline a request (`stop_reason: "refusal"`); the
+parser reports that as an error rather than retrying on another model, so
+every result comes from the model you asked for.
 
 ## Evaluation against CubiCasa5K
 

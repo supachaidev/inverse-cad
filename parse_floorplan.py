@@ -6,8 +6,9 @@ Usage:
     # writes out/plan.simple.json and out/plan.roomplan.json
 
 The pipeline:
-  1. Encode the image, call Claude vision with a tool-use schema asking for
-     line-segment walls + parent-wall-keyed doors/windows + objects.
+  1. Encode the image, call Claude vision with a JSON schema (structured
+     outputs) asking for line-segment walls + parent-wall-keyed
+     doors/windows + objects.
   2. Convert that simplified output into a CapturedRoom-shape JSON
      envelope (walls/doors/windows/openings/objects with 4x4 transforms,
      dimensions, identifiers, parent IDs, confidence).
@@ -36,120 +37,122 @@ ROOMPLAN_OBJECT_CATEGORIES = [
     "sink", "bathtub", "toilet", "stairs", "television",
 ]
 
-EMIT_TOOL = {
-    "name": "emit_floor_plan",
-    "description": (
-        "Emit a structured floor plan parsed from the image. "
-        "Coordinates are in meters in a right-handed Y-up frame; the floor "
-        "lies in the X-Z plane. Origin (0,0) is the top-left of the visible "
-        "floor plan. X grows right, Z grows down."
-    ),
-    "input_schema": {
-        "type": "object",
-        "required": ["walls", "doors", "windows", "openings", "objects", "rooms"],
-        "properties": {
-            "estimated_scale_note": {
-                "type": "string",
-                "description": "How scale was estimated (printed dimension, door-width assumption, etc.)",
-            },
-            "walls": {
-                "type": "array",
-                "items": {
-                    "type": "object",
-                    "required": ["id", "start", "end"],
-                    "properties": {
-                        "id": {"type": "string"},
-                        "start": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
-                        "end":   {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
-                        "height_m":    {"type": "number"},
-                        "thickness_m": {"type": "number"},
-                        "confidence":  {"type": "string", "enum": ["low", "medium", "high"]},
-                    },
+# Structured outputs require additionalProperties: false on every object and do
+# not support array length constraints, so [x, z] pairs are described in prose.
+POINT_XZ = {"type": "array", "items": {"type": "number"}, "description": "[x, z] in meters"}
+
+FLOOR_PLAN_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["walls", "doors", "windows", "openings", "objects", "rooms"],
+    "properties": {
+        "estimated_scale_note": {
+            "type": "string",
+            "description": "How scale was estimated (printed dimension, door-width assumption, etc.)",
+        },
+        "walls": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["id", "start", "end"],
+                "properties": {
+                    "id": {"type": "string"},
+                    "start": POINT_XZ,
+                    "end":   POINT_XZ,
+                    "height_m":    {"type": "number"},
+                    "thickness_m": {"type": "number"},
+                    "confidence":  {"type": "string", "enum": ["low", "medium", "high"]},
                 },
             },
-            "doors": {
-                "type": "array",
-                "items": {
-                    "type": "object",
-                    "required": ["id", "wall_id", "position_along_wall_m", "width_m"],
-                    "properties": {
-                        "id":      {"type": "string"},
-                        "wall_id": {"type": "string"},
-                        "position_along_wall_m": {"type": "number", "description": "Distance from wall start to door center"},
-                        "width_m":   {"type": "number"},
-                        "height_m":  {"type": "number"},
-                        "is_open":   {"type": "boolean"},
-                        "confidence": {"type": "string", "enum": ["low", "medium", "high"]},
-                    },
+        },
+        "doors": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["id", "wall_id", "position_along_wall_m", "width_m"],
+                "properties": {
+                    "id":      {"type": "string"},
+                    "wall_id": {"type": "string"},
+                    "position_along_wall_m": {"type": "number", "description": "Distance from wall start to door center"},
+                    "width_m":   {"type": "number"},
+                    "height_m":  {"type": "number"},
+                    "is_open":   {"type": "boolean"},
+                    "confidence": {"type": "string", "enum": ["low", "medium", "high"]},
                 },
             },
-            "windows": {
-                "type": "array",
-                "items": {
-                    "type": "object",
-                    "required": ["id", "wall_id", "position_along_wall_m", "width_m"],
-                    "properties": {
-                        "id":      {"type": "string"},
-                        "wall_id": {"type": "string"},
-                        "position_along_wall_m": {"type": "number"},
-                        "width_m":      {"type": "number"},
-                        "height_m":     {"type": "number"},
-                        "sill_height_m": {"type": "number"},
-                        "confidence":   {"type": "string", "enum": ["low", "medium", "high"]},
-                    },
+        },
+        "windows": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["id", "wall_id", "position_along_wall_m", "width_m"],
+                "properties": {
+                    "id":      {"type": "string"},
+                    "wall_id": {"type": "string"},
+                    "position_along_wall_m": {"type": "number"},
+                    "width_m":      {"type": "number"},
+                    "height_m":     {"type": "number"},
+                    "sill_height_m": {"type": "number"},
+                    "confidence":   {"type": "string", "enum": ["low", "medium", "high"]},
                 },
             },
-            "openings": {
-                "type": "array",
-                "description": "Doorless passages (cased openings).",
-                "items": {
-                    "type": "object",
-                    "required": ["id", "wall_id", "position_along_wall_m", "width_m"],
-                    "properties": {
-                        "id":      {"type": "string"},
-                        "wall_id": {"type": "string"},
-                        "position_along_wall_m": {"type": "number"},
-                        "width_m":  {"type": "number"},
-                        "height_m": {"type": "number"},
-                        "confidence": {"type": "string", "enum": ["low", "medium", "high"]},
-                    },
+        },
+        "openings": {
+            "type": "array",
+            "description": "Doorless passages (cased openings).",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["id", "wall_id", "position_along_wall_m", "width_m"],
+                "properties": {
+                    "id":      {"type": "string"},
+                    "wall_id": {"type": "string"},
+                    "position_along_wall_m": {"type": "number"},
+                    "width_m":  {"type": "number"},
+                    "height_m": {"type": "number"},
+                    "confidence": {"type": "string", "enum": ["low", "medium", "high"]},
                 },
             },
-            "objects": {
-                "type": "array",
-                "items": {
-                    "type": "object",
-                    "required": ["id", "category", "center", "rotation_deg", "dimensions_m"],
-                    "properties": {
-                        "id":       {"type": "string"},
-                        "category": {"type": "string", "enum": ROOMPLAN_OBJECT_CATEGORIES},
-                        "center":       {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
-                        "rotation_deg": {"type": "number", "description": "Rotation around Y axis (deg). 0 = facing -Z."},
-                        "dimensions_m": {
-                            "type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3,
-                            "description": "[width, height, depth] in meters"
-                        },
-                        "room_id":    {"type": "string"},
-                        "confidence": {"type": "string", "enum": ["low", "medium", "high"]},
+        },
+        "objects": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["id", "category", "center", "rotation_deg", "dimensions_m"],
+                "properties": {
+                    "id":       {"type": "string"},
+                    "category": {"type": "string", "enum": ROOMPLAN_OBJECT_CATEGORIES},
+                    "center":       POINT_XZ,
+                    "rotation_deg": {"type": "number", "description": "Rotation around Y axis (deg). 0 = facing -Z."},
+                    "dimensions_m": {
+                        "type": "array", "items": {"type": "number"},
+                        "description": "[width, height, depth] in meters"
                     },
+                    "room_id":    {"type": "string"},
+                    "confidence": {"type": "string", "enum": ["low", "medium", "high"]},
                 },
             },
-            "rooms": {
-                "type": "array",
-                "items": {
-                    "type": "object",
-                    "required": ["id", "label"],
-                    "properties": {
-                        "id":    {"type": "string"},
-                        "label": {"type": "string", "description": "e.g., living_room, kitchen, bedroom, bathroom"},
-                    },
+        },
+        "rooms": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["id", "label"],
+                "properties": {
+                    "id":    {"type": "string"},
+                    "label": {"type": "string", "description": "e.g., living_room, kitchen, bedroom, bathroom"},
                 },
             },
         },
     },
 }
 
-SYSTEM_PROMPT = """You are an inverse-CAD parser. You receive a 2D raster floor plan image and emit a structured representation of it via the emit_floor_plan tool.
+SYSTEM_PROMPT = """You are an inverse-CAD parser. You receive a 2D raster floor plan image and return a structured JSON representation of it.
 
 Coordinate system:
 - Right-handed, Y is up. The floor plan lies in the X-Z plane (Y is wall height).
@@ -312,7 +315,12 @@ def to_roomplan(simple):
 # Claude vision call
 # ----------------------------------------------------------------------------
 
-DEFAULT_MODEL = "claude-sonnet-4-6"
+DEFAULT_MODEL = "claude-opus-5-5"
+# Opus 5.5 always thinks and defaults to medium effort. Floor plans are dense
+# technical drawings, which it reads more accurately at higher effort.
+EFFORT = "high"
+# Thinking counts toward max_tokens even though its text is not returned.
+MAX_TOKENS = 64000
 
 def _encode_image(path):
     ext = Path(path).suffix.lower().lstrip(".")
@@ -336,31 +344,38 @@ def call_claude_b64(media_type, b64, model=DEFAULT_MODEL):
         sys.stderr.write("Install dependencies first: pip install -r requirements.txt\n")
         sys.exit(1)
     client = anthropic.Anthropic()
-    msg = client.messages.create(
+    # Streamed so a long thinking phase cannot run into the SDK's HTTP timeout.
+    with client.messages.stream(
         model=model,
-        max_tokens=8192,
+        max_tokens=MAX_TOKENS,
         system=SYSTEM_PROMPT,
-        tools=[EMIT_TOOL],
-        tool_choice={"type": "tool", "name": "emit_floor_plan"},
+        output_config={
+            "effort": EFFORT,
+            "format": {"type": "json_schema", "schema": FLOOR_PLAN_SCHEMA},
+        },
         messages=[{
             "role": "user",
             "content": [
                 {"type": "image", "source": {"type": "base64", "media_type": media_type, "data": b64}},
-                {"type": "text", "text": "Parse this floor plan and emit it via the emit_floor_plan tool."},
+                {"type": "text", "text": "Parse this floor plan."},
             ],
         }],
-    )
-    for block in msg.content:
-        if block.type == "tool_use" and block.name == "emit_floor_plan":
-            payload = block.input
-            # Some models (observed: Opus 4.7) wrap the tool input in an extra
-            # single-key envelope despite the schema being flat. Unwrap it.
-            if isinstance(payload, dict) and len(payload) == 1:
-                inner = next(iter(payload.values()))
-                if isinstance(inner, dict) and "walls" in inner:
-                    return inner
-            return payload
-    raise RuntimeError(f"Claude did not return emit_floor_plan tool call. stop_reason={msg.stop_reason}")
+    ) as stream:
+        msg = stream.get_final_message()
+
+    usage = msg.usage
+    sys.stderr.write(f"  {msg.model}: {usage.input_tokens} input / {usage.output_tokens} output tokens\n")
+
+    if msg.stop_reason == "refusal":
+        details = getattr(msg, "stop_details", None)
+        category = getattr(details, "category", None) or "unspecified"
+        raise RuntimeError(f"{model} declined to parse this image (category: {category}).")
+    if msg.stop_reason == "max_tokens":
+        raise RuntimeError(f"The response was cut off at {MAX_TOKENS} tokens before the floor plan was complete.")
+    text = next((block.text for block in msg.content if block.type == "text"), None)
+    if text is None:
+        raise RuntimeError(f"Claude returned no floor plan. stop_reason={msg.stop_reason}")
+    return json.loads(text)
 
 # ----------------------------------------------------------------------------
 # Main
