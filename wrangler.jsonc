@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "inverse-cad",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-30",
+  // Buffer is used to base64-encode uploads natively.
+  "compatibility_flags": ["nodejs_compat"],
+  "upload_source_maps": true,
+  "observability": { "enabled": true },
+  // Every request runs the Worker first so the password check also covers
+  // the viewer in viewer/, which it then serves through the ASSETS binding.
+  "assets": {
+    "directory": "./viewer",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "vars": {
+    // Must be a model that supports structured outputs.
+    "MODEL": "claude-opus-5-5",
+    // Username for the browser's sign-in prompt; the password is the SITE_PASSWORD secret.
+    "SITE_USER": "inverse-cad"
+  },
+  // Set each with: npx wrangler secret put <NAME>  (local dev reads .dev.vars)
+  "secrets": { "required": ["ANTHROPIC_API_KEY", "SITE_PASSWORD"] }
+}

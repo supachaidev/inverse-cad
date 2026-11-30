@@ -10,6 +10,8 @@ Three pieces:
    walls, doors, windows, openings, and furniture as oriented boxes.
 3. `server.py` — local web app that serves the viewer and runs the parser on
    floor plan images uploaded from the browser.
+4. `worker/` — the same web app as a Cloudflare Worker, for running it online
+   behind a password.
 
 This is the cheapest end-to-end stub: the LLM does all the perception, the
 Python code does the geometry math, the viewer does the rendering. Quality
@@ -63,6 +65,35 @@ pan, scroll to zoom.
 - The API key stays on the server; the browser only talks to `POST /api/parse`.
 - The server binds to localhost only by default. It has no authentication, so
   don't expose it with `--host 0.0.0.0` on a network you don't trust.
+
+## Deploy to Cloudflare
+
+`worker/` is a TypeScript port of `server.py` for Cloudflare Workers. It serves
+`viewer/` as static assets and answers the same `/api/health` and `/api/parse`
+routes, so the viewer is unchanged. `worker/roomplan.ts` repeats the schema,
+prompt and geometry from `parse_floorplan.py`; change both together.
+
+Unlike the local server, the deployed site is reachable by anyone, and every
+parse spends API credits, so the whole site sits behind one shared password
+(the browser's built-in sign-in prompt). The username is `SITE_USER` in
+`wrangler.jsonc`; the password is the `SITE_PASSWORD` secret.
+
+```bash
+npm install
+npx wrangler login                          # once per machine
+npx wrangler secret put ANTHROPIC_API_KEY   # once; the Worker's own copy of the key
+npx wrangler secret put SITE_PASSWORD       # once; pick a long random password
+npm run deploy                              # prints the https://….workers.dev URL
+```
+
+To run the Worker locally, put both secrets in `.dev.vars` (gitignored) as
+`NAME=value` lines and run `npm run dev`. Change the model with `MODEL` in
+`wrangler.jsonc`. `npx wrangler tail` streams live logs, including token usage
+per parse.
+
+A parse uses tens of milliseconds of CPU time, more for dense plans. The
+Workers Free plan allows 10 ms per request with some slack, so if dense plans
+fail there with "exceeded CPU time limit", the Worker needs the Workers Paid plan.
 
 ## Run from the command line
 

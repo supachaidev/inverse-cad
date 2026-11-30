@@ -28,3 +28,9 @@ data/
 
 # Comparison images rebuilt when re-scoring saved results; they embed dataset images.
 results/*/panels/
+
+# Cloudflare Worker (wrangler)
+node_modules/
+.wrangler/
+.dev.vars*
+worker-configuration.d.ts
