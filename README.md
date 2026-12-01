@@ -56,7 +56,8 @@ Drop a floor plan image onto the window, click the dropzone to pick one, or
 paste one from the clipboard. The server sends it to Claude (one API call per
 upload, about 15 s for a simple plan and 1–2 minutes for a dense one) and the
 3D model appears when it returns. Use
-**Download RoomPlan JSON** to keep the result. Drag to orbit, right-drag to
+**View RoomPlan JSON** to read or copy the result in the page, and
+**Download RoomPlan JSON** to keep it. Drag to orbit, right-drag to
 pan, scroll to zoom.
 
 - Accepts PNG, JPEG, WebP and GIF. Images over 3.5 MB or 2576 px on the long

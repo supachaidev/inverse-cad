@@ -352,6 +352,45 @@
     #busy-state .spinner { width: 22px; height: 22px; }
     .is-busy #busy-state { display: flex; }
     .is-busy #empty-state { display: none; }
+
+    /* RoomPlan JSON, shown in place of the 3D view */
+    #json-panel {
+      position: absolute;
+      inset: 0;
+      display: flex; flex-direction: column;
+      background: #0d0d0e;
+      z-index: 2;   /* under #busy-state and #drophint */
+    }
+    .json-open .controls-hint { display: none; }
+    .json-bar {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .json-bar .name {
+      flex: 1; min-width: 0;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      font-size: 12px;
+      color: var(--text-2);
+    }
+    #json-code {
+      flex: 1; min-height: 0;
+      margin: 0;
+      padding: 14px 16px;
+      overflow: auto;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      letter-spacing: 0;
+      white-space: pre;
+      tab-size: 2;
+      color: var(--text-3);   /* punctuation; tokens are colored below */
+    }
+    #json-code:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    #json-code .k { color: var(--text-1); }
+    #json-code .s { color: var(--green); }
+    #json-code .n { color: var(--orange); }
+    #json-code .l { color: #bf5af2; }
   </style>
 </head>
 <body>
@@ -394,6 +433,8 @@
       <div class="stats-card" id="stats-card">
         <div class="empty">No plan loaded</div>
       </div>
+      <button type="button" class="btn btn-secondary btn-block" id="view-json"
+              aria-expanded="false" aria-controls="json-panel" hidden>View RoomPlan JSON</button>
       <a class="btn btn-secondary btn-block" id="download" hidden>Download RoomPlan JSON</a>
     </section>
 
@@ -429,6 +470,15 @@
       <div class="hint static-only">Drop a <code>.roomplan.json</code> file or use the picker</div>
       <div class="hint backend-only">Drop a floor plan image anywhere, or use the picker</div>
     </div>
+
+    <section id="json-panel" aria-label="RoomPlan JSON" hidden>
+      <div class="json-bar">
+        <span class="name" id="json-name"></span>
+        <button type="button" class="btn btn-small" id="json-copy">Copy</button>
+        <button type="button" class="btn btn-small" id="json-close">Back to 3D</button>
+      </div>
+      <pre id="json-code" tabindex="0"></pre>
+    </section>
 
     <div id="busy-state">
       <span class="spinner"></span>
@@ -635,6 +685,118 @@ function setDownload(rp, name) {
   downloadBtn.download = name;
 }
 
+// --- RoomPlan JSON panel: read the JSON in the page instead of downloading it ---
+const jsonPanel = document.getElementById('json-panel');
+const jsonCode  = document.getElementById('json-code');
+const jsonBtn   = document.getElementById('view-json');
+const copyBtn   = document.getElementById('json-copy');
+
+// Above this many characters the JSON is shown without colors, to keep the page responsive.
+const MAX_HIGHLIGHT_CHARS = 400_000;
+const JSON_TOKEN = /("(?:[^"\\]|\\.)*")(\s*:)?|\b(?:true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g;
+
+let shown = null;      // { rp, name } of the plan on screen
+let rendered = null;   // the `shown` the panel currently displays
+
+// Same output as JSON.stringify(v, null, 2), except that arrays of plain values
+// (dimensions, each column of a transform) stay on one line.
+function formatJson(v, indent = '') {
+  if (v === null || typeof v !== 'object') return JSON.stringify(v);
+  const inner = indent + '  ';
+  if (Array.isArray(v)) {
+    if (!v.length) return '[]';
+    if (v.every((x) => x === null || typeof x !== 'object')) {
+      return `[${v.map((x) => JSON.stringify(x)).join(', ')}]`;
+    }
+    return `[\n${v.map((x) => inner + formatJson(x, inner)).join(',\n')}\n${indent}]`;
+  }
+  const keys = Object.keys(v);
+  if (!keys.length) return '{}';
+  return `{\n${keys.map((k) => `${inner}${JSON.stringify(k)}: ${formatJson(v[k], inner)}`).join(',\n')}\n${indent}}`;
+}
+
+// The JSON holds model-written text, so tokens are added as text nodes, never as HTML.
+function renderJson() {
+  if (rendered === shown) return;
+  rendered = shown;
+  const text = formatJson(shown.rp);
+  document.getElementById('json-name').textContent = shown.name;
+  jsonCode.scrollTo(0, 0);
+  if (text.length > MAX_HIGHLIGHT_CHARS) return void (jsonCode.textContent = text);
+
+  const frag = document.createDocumentFragment();
+  const span = (cls, s) => {
+    const el = document.createElement('span');
+    el.className = cls;
+    el.textContent = s;
+    frag.append(el);
+  };
+  let last = 0;
+  for (const m of text.matchAll(JSON_TOKEN)) {
+    if (m.index > last) frag.append(text.slice(last, m.index));
+    if (m[1]) {
+      span(m[2] ? 'k' : 's', m[1]);
+      if (m[2]) frag.append(m[2]);
+    } else {
+      span(/\d/.test(m[0]) ? 'n' : 'l', m[0]);
+    }
+    last = m.index + m[0].length;
+  }
+  frag.append(text.slice(last));
+  jsonCode.replaceChildren(frag);
+}
+
+function setPlanJson(rp, name) {
+  shown = { rp, name };
+  jsonBtn.hidden = false;
+  if (!jsonPanel.hidden) renderJson();
+}
+
+function toggleJson(open) {
+  if (open) renderJson();
+  jsonPanel.hidden = !open;
+  app.classList.toggle('json-open', open);
+  jsonBtn.setAttribute('aria-expanded', String(open));
+  jsonBtn.textContent = open ? 'Back to 3D view' : 'View RoomPlan JSON';
+}
+
+function selectJson() {
+  getSelection().selectAllChildren(jsonCode);
+}
+
+jsonBtn.addEventListener('click', () => toggleJson(jsonPanel.hidden));
+document.getElementById('json-close').addEventListener('click', () => {
+  toggleJson(false);
+  jsonBtn.focus();
+});
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !jsonPanel.hidden) toggleJson(false);
+});
+// Select-all inside the panel selects the JSON, not the whole page.
+jsonCode.addEventListener('keydown', (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'a') {
+    e.preventDefault();
+    selectJson();
+  }
+});
+
+let copyTimer;
+copyBtn.addEventListener('click', async () => {
+  let label = 'Copied';
+  try {
+    await navigator.clipboard.writeText(jsonCode.textContent);
+  } catch {
+    // No clipboard access (permission denied, or an insecure origin):
+    // select the text so the keyboard shortcut finishes the job.
+    selectJson();
+    jsonCode.focus();
+    label = /Mac|iPhone|iPad/.test(navigator.platform) ? 'Press ⌘C' : 'Press Ctrl+C';
+  }
+  copyBtn.textContent = label;
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000);
+});
+
 async function prepareImage(file) {
   let bitmap;
   try {
@@ -699,11 +861,13 @@ async function loadFromFile(f) {
     const rp = isJson ? JSON.parse(await f.text()) : await parseImage(f, ctl.signal);
     if (ctl.signal.aborted) return;
     loadRoomPlan(rp);
+    const name = isJson ? f.name : f.name.replace(/\.[^.]+$/, '') + '.roomplan.json';
+    setPlanJson(rp, name);
     if (isJson) {
       showSource(null);
       setDownload(null);
     } else {
-      setDownload(rp, f.name.replace(/\.[^.]+$/, '') + '.roomplan.json');
+      setDownload(rp, name);
     }
     setStatus(null);
   } catch (e) {
@@ -763,6 +927,7 @@ resize();
 
 (function tick() {
   requestAnimationFrame(tick);
+  if (!jsonPanel.hidden) return;   // the JSON panel covers the canvas
   controls.update();
   renderer.render(scene, camera);
 })();
